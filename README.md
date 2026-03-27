@@ -5,13 +5,14 @@ This repository implements an **ontology-driven framework for skill-based task p
 - **Skill extraction** (from PLC XML or robot Python code into JSON skill descriptions)
 - **Ontology rule/query generation** (SWRL + SPARQL)
 - **Task planning** (e.g., Franka gear assembly, UR5e desk cleaning, logistics routine plan)
-C
-oncept flow: **Code/JSON inputs -> ontology population (TBox/ABox) -> rule reasoning -> LLM planning output**.
-![Concept diagram of ontology-guided LLM task planning pipeline](docs/Concept.jpg)
-
-
+Concept flow: **Code/JSON inputs -> ontology population (TBox/ABox) -> rule reasoning -> LLM planning output**.
 <p><strong>Demo video:</strong></p>
-<video src="docs/Video.mp4" controls width="900"></video>
+<p>
+  <a href="docs/Video.mp4">
+    <img src="docs/Concept.jpg" alt="Watch the demo video" width="900">
+  </a>
+</p>
+Watch the Video by clicking on the image. 
 
 ## Repository structure
 
