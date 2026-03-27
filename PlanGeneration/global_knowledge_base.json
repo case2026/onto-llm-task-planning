@@ -1,0 +1,58 @@
+{
+  "franka": {
+    "skills": [
+      "get_current_joint_positions",
+      "get_current_end_effector_pose",
+      "move_joint",
+      "homing",
+      "move_cartesian",
+      "move_cartesian_relative",
+      "move_gripper",
+
+      "move_down",
+      "move_top",
+      "grasp_with_tool_cube",
+      "grasp_without_tool_cube",
+      "grasp_tool_cube",
+      "open_tool_cube",
+      "open_gripper",
+
+      "insertion",
+      "rotate_joint",
+      "rotate_joint_iterations",
+      "screw",
+      "gear_engagement"
+
+    ]
+  },
+  "ur5e": {
+    "skills": [
+      "get_current_gripper_position",
+      "get_current_end_effector_pose",
+      "check_grasp_success_by_position",
+
+      "move_ee_to_xyz",
+      "move_cartesian",
+      "move_cartesian_relative",
+      "move_top",
+      "move_down",
+      "move_cartesian_safe",
+      "move_joint",
+      "homing",
+
+      "move_gripper",
+      "open_gripper",
+      "grasp_without_tool_cube",
+      "grasp_tool_cube",
+      "open_tool_cube",
+      
+      "rotate_joint",
+      "rotate_joint_iterations",
+      "press",
+      "press_force",
+      "push",
+      "gear_engagement",
+      "insertion"
+    ]
+  }
+}

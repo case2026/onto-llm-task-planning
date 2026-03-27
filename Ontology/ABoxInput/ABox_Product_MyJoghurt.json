@@ -1,0 +1,20 @@
+{
+    "ProductList": [
+    {
+      "ProductName": "YogurtBottle",
+      "Comment": "Bottle to contain yogurt.",
+      "hasProperty": {
+        "GraspInterface": 
+        {
+          "Definition": "GraspInterface property consists of shape, contact type, grasp diameter, and grasp height.",
+          "GraspLength": "37.4",
+          "GraspHeight": "16",
+          "GraspShape": "screw",
+          "GraspSurface": "none",
+          "GraspMaterial": "none",
+          "GraspProcess": "grasp"
+        }
+      }
+    }
+  ]
+}

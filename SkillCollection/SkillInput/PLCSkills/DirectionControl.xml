@@ -1,0 +1,532 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="Beckhoff Automation GmbH" productName="TwinCAT PLC Control" productVersion="3.5.13.21" creationDateTime="2026-03-15T10:18:40.3752386" />
+  <contentHeader name="HBFG_PLC" modificationDateTime="2026-03-15T10:18:40.3752386">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="DirectionControl" pouType="functionBlock">
+        <interface>
+          <inOutVars>
+            <variable name="CSinterface">
+              <type>
+                <derived name="CS_Interface" />
+              </type>
+            </variable>
+            <variable name="CGinterface_switch">
+              <type>
+                <derived name="CG_Interface" />
+              </type>
+            </variable>
+            <variable name="PM_Inter">
+              <type>
+                <derived name="PM_Interface" />
+              </type>
+            </variable>
+          </inOutVars>
+          <localVars>
+            <variable name="oTarg">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4" />
+                  <baseType>
+                    <INT />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> All targets to look for (Conveyor,Switch)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="aBottleNr">
+              <type>
+                <array>
+                  <dimension lower="1" upper="10" />
+                  <baseType>
+                    <INT />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Array for bottles that are driving towards switch</xhtml>
+              </documentation>
+            </variable>
+            <variable name="soDir">
+              <type>
+                <array>
+                  <dimension lower="0" upper="4" />
+                  <baseType>
+                    <SINT />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Target for Switch_Operation</xhtml>
+              </documentation>
+            </variable>
+            <variable name="soNewPos">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4" />
+                  <baseType>
+                    <derived name="Positions" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pos for Switch_Operation</xhtml>
+              </documentation>
+            </variable>
+            <variable name="step">
+              <type>
+                <SINT />
+              </type>
+            </variable>
+            <variable name="i">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="Trigger">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Variables for Actions/Methods</xhtml>
+              </documentation>
+            </variable>
+            <variable name="TimerSw">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="stepSw">
+              <type>
+                <SINT />
+              </type>
+            </variable>
+            <variable name="alreadygotit">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="TimerSearchLB">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// 	Defines the direction of the bottle movement based on the bottle target for the CG1</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="Search_easy" ObjectId="a53d07bf-5831-4795-8fdf-7d23d791a36c">
+              <interface>
+                <returnType>
+                  <BOOL />
+                </returnType>
+                <inputVars>
+                  <variable name="iSearchPos">
+                    <type>
+                      <INT />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml">  from where a bottle could come, </xhtml>
+                    </documentation>
+                  </variable>
+                </inputVars>
+                <localVars>
+                  <variable name="goOn">
+                    <type>
+                      <BOOL />
+                    </type>
+                  </variable>
+                  <variable name="n">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="k">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="i">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="same">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                </localVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">// FB TO SCAN FOR NEW BOTTLES TO PICK UP - 0 if no bottle found, 1 if bottle found
+Search_easy	:= 0;
+FOR k := 1 TO 126 BY 1 DO
+		IF CSinterface.BoPosition[k] = iSearchPos  THEN	// True if bottle has the right number as source and the right target for our group
+			Search_easy	:= 1;
+			goOn := 1;
+			same := 0;
+			FOR i := 1 TO 10 BY 1 DO 
+				IF aBottleNr[i] = k THEN
+					same	:= 1;
+				END_IF
+			END_FOR
+			IF same = 0 THEN
+				FOR i := 1 TO 10 BY 1 DO 			
+					IF (aBottleNr[i] = 0) AND (goOn = 1) THEN		// Saves the number of the bottle in lowest possible array-place
+						aBottleNr[i] 	:= k;	
+						goOn		:= 0;	
+					END_IF
+				END_FOR
+			END_IF
+		END_IF
+END_FOR</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD Search_easy : BOOL
+VAR_INPUT
+	iSearchPos			: INT;						//  from where a bottle could come, 
+END_VAR
+VAR	
+	goOn				: BOOL;
+	n					: INT;
+	k					: INT;
+	i					: INT;
+	same				: INT;
+END_VAR</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="Search_LB" ObjectId="fb1215d0-c60a-49a0-8b78-aeb92b813091">
+              <interface>
+                <returnType>
+                  <BOOL />
+                </returnType>
+                <inputVars>
+                  <variable name="LB">
+                    <type>
+                      <BOOL />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml"> LightBarrier where bottles should be detected</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="Pos">
+                    <type>
+                      <derived name="Positions" />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml"> Conveyor on which bottle will be on</xhtml>
+                    </documentation>
+                  </variable>
+                </inputVars>
+                <localVars>
+                  <variable name="goOn">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                  <variable name="i">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                </localVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">Search_LB := 0;
+IF LB AND (alreadygotit = 0) THEN
+	alreadygotit	:= 1;
+	Search_LB := 1;
+	CSinterface.CG_BoFrRo := CSinterface.CG_BoFrRo +1;						// Counting bottles
+	CSinterface.BoPosition[CSinterface.CG_BoFrRo]	:= Pos;					// Giving bottle the Position
+
+	goOn := 1;												
+	FOR i := 1 TO 10 BY 1 DO 												// Save bottle in array
+		IF (aBottleNr[i] = 0) AND (goOn = 1) THEN		
+			aBottleNr[i] 	:= CSinterface.CG_BoFrRo;	
+			goOn			:= 0;	
+		END_IF
+	END_FOR
+	TimerSearchLB(IN := 0, PT := T#1S);
+ELSIF (LB = 0) THEN
+	TimerSearchLB(IN := 1);
+	IF TimerSearchLB.Q THEN
+		alreadygotit := 0;
+	END_IF
+END_IF</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD Search_LB : BOOL
+VAR_INPUT
+	LB				: BOOL;			// LightBarrier where bottles should be detected
+	Pos				: Positions;	// Conveyor on which bottle will be on
+END_VAR
+VAR
+	goOn			: INT;
+	i				: INT;
+END_VAR</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="Stop_DC" ObjectId="32d8cda2-0026-4305-8864-2e2e245f2865">
+              <interface>
+                <returnType>
+                  <BOOL />
+                </returnType>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">// JUST SETTING EVERYTHING TO 0
+FOR i := 1 TO 4 BY 1 DO 
+	oTarg[i] := 0;
+	soDir[i] := 0;
+	soNewPos[i] := 0;
+END_FOR
+
+FOR i := 10 TO 1 BY 1 DO
+	aBottleNr[i] := 0;
+END_FOR
+
+
+step 	:= 0;
+stepSw	:= 0;
+alreadygotit := 0;
+Trigger( CLK := 0);
+TimerSw( PT := T#0S, IN := 0);
+TimerSearchLB(IN := 0, PT := T#0S);</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD Stop_DC : BOOL
+VAR_INPUT
+END_VAR
+</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="Switch_Operation" ObjectId="5f3da8c3-5882-43fc-aad4-1f8573b432f3">
+              <interface>
+                <returnType>
+                  <BOOL />
+                </returnType>
+                <inputVars>
+                  <variable name="WaitPos">
+                    <type>
+                      <SINT />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml"> where to wait for bottles</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="NewDir">
+                    <type>
+                      <array>
+                        <dimension lower="0" upper="4" />
+                        <baseType>
+                          <SINT />
+                        </baseType>
+                      </array>
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml"> New direction where switch should turn to for a certain Target</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="NewPos">
+                    <type>
+                      <array>
+                        <dimension lower="1" upper="4" />
+                        <baseType>
+                          <derived name="Positions" />
+                        </baseType>
+                      </array>
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml"> New Position where bottle is after switch turned</xhtml>
+                    </documentation>
+                  </variable>
+                  <variable name="swPos">
+                    <type>
+                      <derived name="Positions" />
+                    </type>
+                    <documentation>
+                      <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pos of this switch</xhtml>
+                    </documentation>
+                  </variable>
+                </inputVars>
+                <localVars>
+                  <variable name="k">
+                    <type>
+                      <INT />
+                    </type>
+                  </variable>
+                </localVars>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">// Basic idea: Every Conveying Group has 1 switch. Every bottle that drives towards switch is stored in aBottleNr[] (this is done for example by Search_easy).
+// Every ConveyingGroup has a Switch_Operation (because ConveyingGroup 1-10 EXTENDS this one):
+
+// To run every switch with ONE METHOD that is the same in every conveyingGroups we need to give the following input to Switch_Operation from CG_1-10/DirectionControl_CG1-10:
+// 1) swPos: The Position of the Switch we have in this conveyingGroup
+// 2) WaitPos: The direction the next bottle we want to pick up comes from (direction control knows this because of aBottleNr and CSinterface.Bo_Position)
+// 3) NewDir: Every Bottle has a Target stored at CSinterface.BoTarget. In DirectionControl we define to which direction the switch should turn to for each Target. 
+// 4) NewPos: This is just an Array that stores 4 possible Positions for the 4 possible directions a switch could turn to.
+
+// So by just giving these 4 parameters to this method, the method can do the following:
+// a) Waiting for a bottle at the right direction due to waitpos
+// b) Knowing which Bottle (knowing the number of the botttle) it is due to aBottleNr
+// c) Knowing where the bottle has to go to due to CSinterface.BoTarget and NewDir (NewDir knows the direction for every Target)
+// d) Delete the bottle from aBottleNr[] after finishing. (aBottleNr[] in ConveyingGroup_XY can be seen as a list of bottles that will arrive at the switch in ConveyingGroup_XY)
+// e) Set the position for the bottle at CSinterface.BoPositions due to NewPos (CSinterface_BoPositions is like a global register that every CG uses)
+
+// RESUME: This method is just an outsourcing from DirectionControl that does automatically all the work that comes with managing the switch. look at a)-e)
+
+Switch_Operation := 0;
+CASE stepSw OF
+	0: 				// Detecting bottle in Switch
+		CGinterface_switch.S_Dir := WaitPos;				// Waiting at WaitPosition for new bottle to pick up
+		IF CGinterface_switch.S_LB THEN						// Bottle Detected at Switch LB
+			TimerSw(PT := T#300MS, IN := 1);	
+			IF TimerSw.Q THEN
+				CSinterface.BoPosition[aBottleNr[1]] := swPos;		// Actualizing the position of the bottle
+				TimerSw(IN	:= 0);
+				stepSw 		:= 1;
+			END_IF
+		END_IF
+
+	1: 				// Managing the direction
+		IF CSinterface.BoTarget[aBottleNr[1]] = TARGETS.Robot_l THEN					// Searching the Target for the bottle 
+			CGinterface_switch.S_Dir := NewDir[Targets.Robot_l];						// Reading the Input-Target and give the right Target to the Switch
+			CSinterface.BoPosition[aBottleNr[1]]	:= NewPos[Targets.Robot_l];			// Reading the Group-Array (Switch Number) and give it to the Position-Array
+		ELSIF CSinterface.BoTarget[aBottleNr[1]] = TARGETS.Robot_r THEN
+			CGinterface_switch.S_Dir := NewDir[TARGETS.Robot_r];							
+			CSinterface.BoPosition[aBottleNr[1]]	:= NewPos[TARGETS.Robot_r];				
+		ELSIF CSinterface.BoTarget[aBottleNr[1]] = TARGETS.FillingStation1 THEN
+			CGinterface_switch.S_Dir := NewDir[TARGETS.FillingStation1];							
+			CSinterface.BoPosition[aBottleNr[1]]	:= NewPos[TARGETS.FillingStation1];	
+		ELSIF CSinterface.BoTarget[aBottleNr[1]] = TARGETS.Fillingstation2 THEN
+			CGinterface_switch.S_Dir := NewDir[TARGETS.Fillingstation2];							
+			CSinterface.BoPosition[aBottleNr[1]]	:= NewPos[TARGETS.Fillingstation2];	
+		ELSIF CSinterface.BoTarget[aBottleNr[1]] = Targets.nothing THEN
+			CGinterface_switch.S_Dir := NewDir[Targets.nothing];
+		END_IF 
+			stepSw := 2;
+		
+	2:				
+	IF CGinterface_switch.S_Ready AND (CGinterface_switch.S_LB = 0) THEN    // THIS IS THE ORIGINAL
+	//IF (CGinterface_switch.S_LB = 0) THEN   //THIS IS A PROVITIONAL WORKAROUND UNTIL ALL SWITCHES ARE OPERATIONAL
+		TimerSw( IN :=1 ,PT 	:= T#300MS);	
+	END_IF
+	IF TimerSw.Q THEN
+		FOR k := 1 TO 9 BY 1 DO					// Just putting every Value one step closer to the first because the first bottle was delivered.
+			aBottleNr[k] := aBottleNr[k+1];		//
+		END_FOR									//
+		TimerSw(IN := 0);
+		stepSw := 0;
+		Switch_Operation := 1;
+	END_IF
+	
+END_CASE</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD Switch_Operation : BOOL
+VAR_INPUT
+	WaitPos				: SINT;									// where to wait for bottles
+	NewDir				: ARRAY [0..4] OF SINT;					// New direction where switch should turn to for a certain Target
+	NewPos				: ARRAY[1..4] OF Positions;				// New Position where bottle is after switch turned
+	swPos				: Positions; 							// Pos of this switch
+END_VAR
+VAR
+	k							: INT;
+END_VAR</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK DirectionControl
+VAR_IN_OUT
+	CSinterface					: CS_Interface;
+	CGinterface_switch			: CG_Interface;
+	PM_Inter					: PM_Interface;
+END_VAR
+VAR
+		// Variables for extended FBs
+	oTarg						: ARRAY[1..4] OF INT;			// All targets to look for (Conveyor,Switch)
+	aBottleNr					: ARRAY[1..10] OF INT;			// Array for bottles that are driving towards switch
+	soDir						: ARRAY[0..4] OF SINT;			// Target for Switch_Operation
+	soNewPos					: ARRAY[1..4] OF Positions;		// Pos for Switch_Operation
+	step						: SINT;
+	i							: INT;
+
+		// Variables for Actions/Methods
+	Trigger						: R_TRIG;
+	TimerSw						: TON;
+	stepSw						: SINT;
+	alreadygotit				: BOOL;
+	TimerSearchLB				: TON;
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>ce3a3662-97be-4499-a781-0f54efd2b0f5</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="DirectionControl" ObjectId="ce3a3662-97be-4499-a781-0f54efd2b0f5">
+          <Object Name="Search_easy" ObjectId="a53d07bf-5831-4795-8fdf-7d23d791a36c" />
+          <Object Name="Search_LB" ObjectId="fb1215d0-c60a-49a0-8b78-aeb92b813091" />
+          <Object Name="Stop_DC" ObjectId="32d8cda2-0026-4305-8864-2e2e245f2865" />
+          <Object Name="Switch_Operation" ObjectId="5f3da8c3-5882-43fc-aad4-1f8573b432f3" />
+        </Object>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

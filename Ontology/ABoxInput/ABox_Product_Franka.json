@@ -1,0 +1,270 @@
+{
+    "ProductList": [
+    {
+      "ProductName": "ShaftLarge",
+      "Comment": "Large shaft to hold the gear.",
+      "hasProperty": {
+        "ShaftInterface": 
+        {
+          "Definition": "ShaftInterface property consists of shape, contact type, diameter, and length.",
+          "Shape": "circle",
+          "ContactType": "insert_Male",
+          "Diameter": "24.9",
+          "Length": "47.3",
+          "ContactProcess": "insert",
+          "Position": "bottom"
+        },
+        "ShaftEndInterface": 
+        {
+          "Definition": "ShaftEndInterface property consists of shape, contact type, side length, and height.",
+          "Shape": "square",
+          "ContactType": "insert_Male",
+          "Length": "35",
+          "Width": "35",
+          "Height": "30",
+          "ContactProcess": "insert",
+          "Position": "top"
+        },
+        "GraspInterface": 
+        {
+          "Definition": "GraspInterface property consists of shape, contact type, grasp length, and grasp height.",
+          "GraspLength": "35",
+          "GraspHeight": "18",
+          "GraspShape": "square",
+          "GraspSurface": "none",
+          "GraspMaterial": "none", 
+          "GraspProcess": "grasp"
+        }
+      }
+    },
+    {
+      "ProductName": "ShaftSmall",
+      "Comment": "Small shaft to hold the gear.",
+      "hasProperty": {
+        "ShaftInterface": 
+        {
+          "Definition": "ShaftInterface property consists of shape, contact type, diameter, and length.",
+          "Shape": "circle",
+          "ContactType": "insert_Male",
+          "Diameter": "20.3",
+          "Length": "32",
+          "ContactProcess": "insert",
+          "Position": "bottom"
+        },
+        "ShaftEndInterface": 
+        {
+          "Definition": "ShaftEndInterface property consists of shape, contact type, side length, and height.",
+          "Shape": "square",
+          "ContactType": "insert_Male",
+          "Length": "30.48",
+          "Width": "30.48",
+          "Height": "31.25",
+          "ContactProcess": "insert",
+          "Position": "top"
+        },
+        "GraspInterface": 
+        {
+          "Definition": "GraspInterface property consists of shape, contact type, grasp length, and grasp height.",
+          "GraspLength": "30.48",
+          "GraspHeight": "18",
+          "GraspShape": "square",
+          "GraspSurface": "none",
+          "GraspMaterial": "none",
+          "GraspProcess": "grasp"
+        }
+      }
+    },
+    {
+      "ProductName": "Screw",
+      "Comment": "Fastener with nut and shank dimensions, used to hold the gear on the shaft.",
+      "hasProperty": { 
+        "ShankInterface": 
+        {
+          "Definition": "ShankInterface property consists of shape, contact type, diameter, and length.",
+          "Shape": "circle",
+          "ContactType": "insert_Male",
+          "Diameter": "25.1",
+          "Height": "51.65",
+          "ContactProcess": "insert",
+          "Position": "top"
+        },
+        "NutInterface": 
+        {
+          "Definition": "NutInterface property consists of shape, contact type, nut length, and thread diameter.",
+          "Shape": "thread",
+          "ContactType": "insert_Male",
+          "NutLength": "31.6",
+          "ThreadDiameter": "24.65", 
+          "ContactProcess": "screw",
+          "Position": "bottom"
+        },
+        "GraspInterface": 
+        {
+          "Definition": "GraspInterface property consists of shape, contact type, grasp length, and grasp depth.",
+          "GraspLength": "25.1",
+          "GraspHeight": "35",
+          "GraspShape": "circle",
+          "GraspSurface": "none",
+          "GraspMaterial": "none",
+          "GraspProcess": "grasp"
+        }
+      }
+    },
+    {
+      "ProductName": "GearLarge",
+      "Comment": "Large gear for gear train assembly.",
+      "hasProperty": {
+        "BoreInterface": 
+        {
+          "Definition": "BoreInterface property consists of shape, contact type, side length, and height.",
+          "Shape": "square",
+          "ContactType": "insert_Female",
+          "Length": "36",
+          "Width": "36",
+          "Height": "13.7",
+          "ContactProcess": "insert"
+        },
+        "GearInterface": 
+        {
+          "Definition": "GearInterface property consists of shape, contact type, side length, and height.",
+          "Shape": "gear",
+          "ContactType": "gearMesh",
+          "TeethNumber": "24",
+          "PitchCircleDiameter": "144",
+          "Module": "6",
+          "PressureAngle": "20",
+          "ContactProcess": "gearMesh"
+        },
+        "GraspInterface": 
+        {
+          "Definition": "GraspInterface property consists of shape, contact type, grasp diameter, and grasp height.",
+          "GraspLength": "50.65",
+          "GraspHeight": "19",
+          "GraspShape": "square",
+          "GraspSurface": "none",
+          "GraspMaterial": "none",
+          "GraspProcess": "grasp"
+        }
+      }
+    },
+    { 
+      "ProductName": "GearSmall",
+      "Comment": "Small gear for gear train assembly.",
+      "hasProperty": { 
+        "BoreInterface": 
+        {
+          "Definition": "BoreInterface property consists of shape, contact type, side length, and height.",
+          "Shape": "square",
+          "ContactType": "insert_Female",
+          "Length": "31",
+          "Width": "31",
+          "Height": "12.9",
+          "ContactProcess": "insert"
+        },
+        "GearInterface": 
+        {
+          "Definition": "GearInterface property consists of shape, contact type, side length, and height.",
+          "Shape": "gear",
+          "ContactType": "gearMesh",
+          "TeethNumber": "15",
+          "PitchCircleDiameter": "90",
+          "Module": "6",
+          "PressureAngle": "14.5",
+          "ContactProcess": "gearMesh"
+        },
+        "GraspInterface": 
+        {
+          "Definition": "GraspInterface property consists of shape, contact type, grasp diameter, and grasp height.",
+          "GraspLength": "48.25",
+          "GraspHeight": "19",
+          "GraspShape": "square",
+          "GraspSurface": "none",
+          "GraspMaterial": "none",
+          "GraspProcess": "grasp"
+        }
+      }
+    },
+    {
+      "ProductName": "GearCompound",
+      "Comment": "Compound gear containing both small and large stages on one holder.",
+      "hasProperty": {
+        "BoreInterface": 
+        {
+          "Definition": "BoreInterface property consists of shape, contact type, side length, and height.",
+          "Shape": "circle",
+          "ContactType": "insert_Female",
+          "Diameter": "26",
+          "Height": "28",
+          "ContactProcess": "insert"
+        },
+        "GearSmallInterface": 
+        {
+          "Definition": "GearInterface property consists of shape, contact type, side length, and height.",
+          "Shape": "gear",
+          "ContactType": "gearMesh",
+          "TeethNumber": "12",
+          "PitchCircleDiameter": "72",
+          "Module": "6",
+          "PressureAngle": "20",
+          "ContactProcess": "gearMesh",
+          "Position": "top"
+        },
+        "GearLargeInterface": 
+        {
+          "Definition": "GearInterface property consists of shape, contact type, side length, and height.",
+          "Shape": "gear",
+          "ContactType": "gearMesh", 
+          "TeethNumber": "24",
+          "PitchCircleDiameter": "144",
+          "Module": "6",
+          "PressureAngle": "14.5",
+          "ContactProcess": "gearMesh",
+          "Position": "bottom"
+        },
+        "GraspInterface": 
+        {
+          "Definition": "GraspInterface property consists of shape, contact type, grasp diameter, and grasp height.",
+          "GraspLength": "89",
+          "GraspHeight": "15",
+          "GraspShape": "circle",
+          "GraspSurface": "none",
+          "GraspMaterial": "none",
+          "GraspProcess": "grasp"
+        }
+      }
+    },
+    {
+      "ProductName": "Base",
+      "Comment": "Base plate component with multiple hole sizes to hold shafts and screws.",
+      "hasProperty": { 
+        "HoleSmallInterface": 
+        {
+          "Definition": "HoleSmallInterface property consists of shape, contact type, diameter, and depth.",
+          "Shape": "circle",
+          "ContactType": "insert_Female",
+          "Diameter": "21",
+          "Depth": "38.4",
+          "ContactProcess": "insert"
+        },
+        "HoleLargeInterface": 
+        {
+          "Definition": "HoleLargeInterface property consists of shape, contact type, side length, and height.",
+          "Shape": "circle",
+          "ContactType": "insert_Female",
+          "Diameter": "26",
+          "Depth": "53.6",
+          "ContactProcess": "insert"
+        },
+        "HoleScrewInterface": 
+        {
+          "Definition": "HoleScrewInterface property consists of shape, contact type, diameter.",
+          "Shape": "thread",
+          "ContactType": "insert_Female",
+          "Diameter": "25.5",
+          "Depth": "38.4",
+          "ContactProcess": "screw"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,645 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="Beckhoff Automation GmbH" productName="TwinCAT PLC Control" productVersion="3.5.13.21" creationDateTime="2026-03-15T10:17:57.8723604" />
+  <contentHeader name="HBFG_PLC" modificationDateTime="2026-03-15T10:17:57.8723604">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="CE_Switch" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="iDetect">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Detector at a certain position of the switch (needed to get the exact position)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="iLB">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lightbarrier (detects bottles in switch)</xhtml>
+              </documentation>
+            </variable>
+          </inputVars>
+          <localVars>
+            <variable name="WholeTurn">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="61440" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">61440=15*4096; 15= Gear factor, 4096 = Increments of the motor;</xhtml>
+              </documentation>
+            </variable>
+            <variable name="currDirection">
+              <type>
+                <SINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> currDirection means the current directions in numbers from 1-4 DEFINITION: CE_Switch/Run_auto</xhtml>
+              </documentation>
+            </variable>
+            <variable name="currPosition">
+              <type>
+                <DINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> current Position </xhtml>
+              </documentation>
+            </variable>
+            <variable name="rstep">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> var for switch case</xhtml>
+              </documentation>
+            </variable>
+            <variable name="lastDir">
+              <type>
+                <SINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> saves the last direction order</xhtml>
+              </documentation>
+            </variable>
+            <variable name="step">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Variables for Action "Init_auto"</xhtml>
+              </documentation>
+            </variable>
+            <variable name="InitReference">
+              <type>
+                <DINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">saves the init position forever; gvl_data needs this</xhtml>
+              </documentation>
+            </variable>
+            <variable name="mStep">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Variables for Action 'Manual'</xhtml>
+              </documentation>
+            </variable>
+            <variable name="posStarted">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="deg">
+              <type>
+                <REAL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> degrees of switch		</xhtml>
+              </documentation>
+            </variable>
+            <variable name="deg_real">
+              <type>
+                <DINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> safes real degrees, not only 0-&gt;360</xhtml>
+              </documentation>
+            </variable>
+            <variable name="deg_old">
+              <type>
+                <DINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> remembers old degrees</xhtml>
+              </documentation>
+            </variable>
+            <variable name="newMission">
+              <type>
+                <derived name="R_TRIG" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> detects a new mission; means the switch changes its direction</xhtml>
+              </documentation>
+            </variable>
+            <variable name="newMissionBool">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="MissionTimer">
+              <type>
+                <derived name="TON" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> counts seconds since last move of siwtch</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Mission_old">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> remembers last amount of missions </xhtml>
+              </documentation>
+            </variable>
+            <variable name="RunTimer">
+              <type>
+                <derived name="TON" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> timer to measure the time the motor is working and the time he is in standby</xhtml>
+              </documentation>
+            </variable>
+            <variable name="lastTime">
+              <type>
+                <TIME />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> remembers last time</xhtml>
+              </documentation>
+            </variable>
+          </localVars>
+          <outputVars>
+            <variable name="public_data">
+              <type>
+                <derived name="Switch_Data" />
+              </type>
+            </variable>
+          </outputVars>
+          <inOutVars>
+            <variable name="Dinterface">
+              <type>
+                <derived name="Driver_Interface" />
+              </type>
+            </variable>
+            <variable name="CGinterface">
+              <type>
+                <derived name="CG_Interface" />
+              </type>
+            </variable>
+          </inOutVars>
+        </interface>
+        <actions>
+          <action name="Data_handle">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">				// NO LOGIC FOR RUNNING THE PROCESS - Just preparing data for GVL_Data and send them via output
+
+// Giving the direction of the switch to gvl_data via public_Data
+public_data.Direction := currDirection;
+
+
+// Calculating the degrees of the switches
+// definition: 0 is towards robot, counting clockwise
+// -&gt; direction 1 equals 0°, direction 2 equals 90°, ... 
+deg := DINT_TO_REAL(Dinterface.Pos_ist) - DINT_TO_REAL(InitReference);				// maths to convert switch data to degrees; 
+deg := deg*0.0058594;																// 1/61440*360 = 0.0058594
+deg := deg+90;	
+WHILE (deg&lt;0) OR (deg&gt;360) DO														// making sure degrees are always between 0-360
+	IF deg&lt;0 THEN
+		deg := deg+360;
+	ELSE
+		deg := deg-360;
+	END_IF
+END_WHILE
+IF NOT (InitReference = 0) THEN
+	public_data.Degrees := REAL_TO_INT(deg);										// saving result in public_data (GVL__data)
+END_IF
+
+
+
+// Counting all degrees driven
+deg_real := REAL_TO_DINT(DINT_TO_REAL(Dinterface.Pos_ist)*0.0058594);								// for counting the total amount we cannot use deg !!
+IF ABS(deg_old-deg_real)&gt; 30 THEN 																	// should only be true at the start
+	deg_old := deg_real;
+END_IF
+IF NOT (deg_old = deg_real) THEN																	// true if switch changed position
+	public_data.AmountOfDegrees := public_data.AmountOfDegrees + ABS(deg_old - deg_real);			// add difference between old and new position
+	IF CGinterface.S_LB THEN
+		public_data.AmOfDeg_WithBottle := public_data.AmOfDeg_WithBottle + ABS(deg_old-deg_real);	// do the same if there's a bottle in the switch
+	END_IF
+	deg_old := deg_real;
+END_IF
+
+
+
+// Counting how many times the switch changes its direction
+IF rstep = 1 THEN																	// rstep = 1 means switch is operating
+	newMissionBool := 1;															// rstep is an int, so we use the newMissionBool for detecting the Trigger 
+ELSE 
+	newMissionBool := 0;
+END_IF
+newMission( CLK := newMissionBool);													// detecting Trigger
+IF newMission.Q THEN
+	public_data.AmountOfOperations := public_data.AmountOfOperations+1;				// counting +1 if Trigger is true
+	IF CGinterface.S_LB THEN														// only counting mission as bottle if there's a bottle
+		public_data.AmOfOps_WithBottle := public_data.AmOfOps_WithBottle +1;
+	END_IF
+END_IF
+
+
+
+// Time since last operation
+IF public_data.AmountOfOperations &gt; 0 OR CGinterface.MODES = MODES.AUTO THEN		// only measuring time when we should
+	MissionTimer(IN := 1, PT := T#10000S);											// starting timer with 'endless' time
+	public_data.TimeLastMission := MissionTimer.ET;									
+	IF NOT (mission_old = public_data.AmountOfOperations) THEN						// Resetting timer if amounts of operations has changed
+		MissionTimer(IN := 0);
+		mission_old := public_data.AmountOfOperations;
+	END_IF
+END_IF
+
+
+
+// Measuring time the motor is running and the time the motor is in standby
+RunTimer(IN := 1, PT := T#100000S);											
+
+IF (rstep = 1) THEN																		// decide if time should be added to standby-time or run-time
+	public_data.TimeRunning := public_data.TimeRunning + RunTimer.ET-lastTime;
+ELSIF (rstep = 0) AND (CGinterface.MODES = MODES.AUTO) THEN								// modes = auto must be true because otherwise it will count time in the moment the plc starts
+	public_data.TimeStandby := public_data.TimeStandby + RunTimer.ET-lastTime;
+END_IF
+
+lastTime := RunTimer.ET;																// define lasttime
+
+IF RunTimer.Q THEN																		// makes sure the timer works forever
+	RunTimer(IN := 0);
+	lastTime := T#0MS;
+END_IF</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>46e5cda4-0e65-45af-91fc-9f9456eb4b7d</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="Init_Auto">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">
+// Mission: Getting the motor started and drive the switch to a exactly defined position. When done, CGinterface.S_Init = 1
+
+
+CASE step OF
+	0: 	//Telling Driver to do the init (just checking if motor can get into operating mode)
+		CGinterface.S_Ready 		:= 0;					// Communication with DirectionControl
+		CGinterface.S_Init			:= 0;
+		CGinterface.S_Dir			:= 0;
+		Dinterface.Mode	:= Modes.INIT;
+		Dinterface.Pos_soll := Dinterface.Pos_ist;	// just starting where the switch currently is
+		IF Dinterface.INITIALIZED THEN
+			step := 1;
+		END_IF
+		
+	//Search for a detector signal to bring the switch in the right starting position
+	1:	//first we rotate until we get a signal from the detector
+		Dinterface.Mode := Modes.RUN_vel;
+		Dinterface.Acc_soll := 500;
+		Dinterface.Speed_soll := 500;
+		IF iDetect THEN
+			Dinterface.Speed_soll := 4;
+			step := 2;
+		END_IF
+	
+	2: 	//now we drive very slowely until we loose the detection signal and save this exact position
+		IF NOT iDetect THEN
+			Dinterface.Mode 		:= Modes.RUN_pos;
+			Dinterface.Pos_soll 	:= Dinterface.Pos_ist + CGinterface.PosCorrect + WholeTurn/4;	// This drives switch to pos 2 where you can see if the position is right
+			Dinterface.Speed_soll 	:= 500;
+			Dinterface.Acc_soll		:= 500;
+			step := 3;
+		END_IF
+	
+	3:	//wait switch is driving to the given position 	
+		IF Dinterface.iOp = 2 THEN		// 2 means switch is driving to position
+			step := 4;
+		END_IF
+	
+	4: //we are finished if switch is done with driving
+		IF ABS(Dinterface.Pos_ist-Dinterface.Pos_soll)&lt;10 THEN
+			InitReference				:= Dinterface.Pos_soll;
+			currDirection				:= 2;
+			currPosition 				:= Dinterface.Pos_soll;
+			CGinterface.S_Ready 		:= 1;			// Communication
+			CGinterface.S_Init			:= 1;
+			CGinterface.S_Dir			:= 2;
+		END_IF
+END_CASE</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>5c5b0bfa-fa95-4992-ab1b-22d359bdb90a</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="Manual">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">IF CGinterface.mSwitchData.reset THEN			// Stop does clear all variables, too -&gt; thats why a reset signal causes a stop
+	STOP();
+	currPosition := Dinterface.Pos_ist;						// saving the currentPosition
+	mstep := 0;
+END_IF
+
+CASE mStep OF
+	
+	0: 	// Start things by saving the current position
+		Dinterface.MODE := MODES.RUN_pos;
+		IF Dinterface.iOp = 2 OR Dinterface.iOp = 11 THEN			// 2 means ready for positioning 
+			currPosition := Dinterface.Pos_ist;						// saving the currentPosition
+			mStep := 1;
+		END_IF
+		
+	1:	// SWITCH IS NOT INITIALIZED
+	IF CGinterface.mSwitchData.initorder THEN					// Do the auto init if button from visu gets true
+		mStep := 2;
+	END_IF
+	IF NOT (CGinterface.mSwitchData.pos = posStarted) THEN		// Go to position step if a position was set
+		mStep := 3;
+	END_IF
+	
+	2: 	// AUTO INIT
+	Init_Auto();
+	IF CGinterface.S_Init THEN									// Auto Init was successful
+		currDirection := 2;							// switch initializes to pos 2
+		CGinterface.mSwitchData.dir := 2;			// just set it so the switch won't move unnecessarily by going into the directioning mode
+		CGinterface.mSwitchData.VisuInit := 1;		// telling visu init was successful
+		mStep := 4;
+	END_IF
+	
+	3:										// MANUAL POSITIONING
+	Dinterface.MODE := MODES.RUN_pos;
+	Dinterface.Speed_soll := 500;
+	Dinterface.Acc_soll := 500;
+	Dinterface.Pos_soll := currPosition + (CGinterface.mSwitchData.pos*WholeTurn/200);	//maths: pos value between 0-200 and should represent a whole turn
+	
+	IF CGinterface.mSwitchData.setinit THEN			// If init was set automatically then we go to manual directioning
+		currPosition := Dinterface.Pos_ist;
+		currDirection := 2;							// switch initializes to pos 2
+		CGinterface.mSwitchData.dir := 2;			// just set it so the switch won't move unnecessarily by going into the directioning mode
+		CGinterface.mSwitchData.VisuInit := 1;		// telling visu init was successful
+		mStep := 4;
+	END_IF
+	
+	IF	CGinterface.mSwitchData.initorder THEN		// if theres an auto init wish during manually positioning we restore everything and do the auto init
+		Stop();
+		mStep := 0;
+	END_IF
+	
+	4:										// MANUAL DIRECTIONING
+		CGinterface.S_Dir := CGinterface.mSwitchData.dir;
+		Run_auto();
+	
+END_CASE </xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>8d2313a5-41c5-4a42-8811-6b20c725c230</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="Run_Auto">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">// Driving Switch smooth to defined positions just by giving this Action a number between 1-4
+
+// Definition of currDirections 1-4: 1 means the position towards the robot, 2 is a clockwise 90° turn (3: 180° and 4: 270°)
+//
+//                    ROBOT
+//
+//						1
+//				4    Switch    2
+//						3
+//
+//				FILLING STATIONS
+
+
+Dinterface.Mode 		:= Modes.RUN_pos;	// Tell the driver he needs to drive in position mode
+Dinterface.Speed_soll	:= 500;
+Dinterface.Acc_soll		:= 500;
+
+CASE rstep OF
+	0:	//step where switch is ready for new mission
+		CGinterface.S_Ready := 1;														// Telling CE_Switch that switch is ready for new operation
+		IF (NOT (CGinterface.S_Dir = currDirection)) AND (NOT (CGinterface.S_Dir = 0)) THEN			// start new mission when theres a new direction given but 0 is not allowed
+			lastDir := CGinterface.S_Dir;															// saves the new given direction
+			IF (lastDir = currDirection+1) OR (lastDir = currDirection-3) THEN  		// 90° right Turn has to be done
+				Dinterface.Pos_soll := currPosition + WholeTurn/4;									// mathematically new position
+			ELSIF (lastDir = currDirection+2) OR (lastDir = currDirection-2) THEN		// 180° right Turn has to be done
+				Dinterface.Pos_soll := currPosition - WholeTurn/2;
+			ELSIF (lastDir = currDirection+3) OR (lastDir = currDirection-1) THEN		// 90° left Turn has to be done
+				Dinterface.Pos_soll := currPosition - WholeTurn/4;
+			END_IF
+			rstep := 1;
+		END_IF
+	
+	1: //step where switch is currently driving to a new position - we wait until job is done to go back to step 0
+		CGinterface.S_Ready := 0;														// Telling CE_Switch that Switch is busy
+		IF (ABS(Dinterface.Pos_soll-Dinterface.Pos_ist)&lt;10) THEN
+			currDirection := lastDir;				// saving that we now reached the new position
+			currPosition := Dinterface.Pos_soll;	// using "pos_soll" instead of "Pos_ist". "Pos_ist" would add an error after every mission!
+			rstep := 0;
+		END_IF
+END_CASE</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>6d12e162-6d6b-4ab4-9fec-e47f88d449ad</ObjectId>
+              </data>
+            </addData>
+          </action>
+        </actions>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// Controls a switch movement based on the target of a bottle
+
+// Actualizing Data
+CGinterface.S_LB := iLB;
+
+// Managing the Actions
+IF CGinterface.MODES = MODES.INIT THEN	
+	Init_Auto();
+ELSIF CGinterface.MODES = MODES.STOP THEN
+	Dinterface.Mode := MODES.STOP;
+	STOP();
+ELSIF CGinterface.MODES = MODES.MANUAL THEN
+	Manual();
+ELSE
+	Run_auto();									
+END_IF
+
+// Running Data_handle always - NO LOGIC FOR RUNNING THE PROCESS - Just preparing data for GVL_Data and send them via output
+Data_handle();</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="STOP" ObjectId="20a80080-eac2-4d9a-b768-938ccedaaabb">
+              <interface>
+                <returnType>
+                  <BOOL />
+                </returnType>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">// CGinterface Reset
+CGinterface.C_init 		:= 0;
+CGinterface.C_move 		:= 0;
+CGinterface.PosCorrect 	:= 0;
+CGinterface.S_Dir 		:= 0;
+CGinterface.S_Init		:= 0;
+CGinterface.S_LB 		:= 0;
+CGinterface.S_Ready 	:= 0;
+
+// Manual-Mode Data reset
+CGinterface.mSwitchData.dir := 0;
+CGinterface.mSwitchData.initorder := 0;
+CGinterface.mSwitchData.pos := 0;
+CGinterface.mSwitchData.setinit := 0;
+CGinterface.mSwitchData.speed := 0;
+CGinterface.mSwitchData.VisuInit := 0;
+
+// Dinterface Reset
+Dinterface.Acc_soll 	:= 0;
+Dinterface.Error 		:= 0;
+Dinterface.Initialized 	:= 0;
+Dinterface.iOp			:= 0;
+Dinterface.Mode			:= Modes.STOP;
+Dinterface.Pos_ist		:= 0;
+Dinterface.Pos_soll		:= 0;
+Dinterface.Speed_soll	:= 0;
+
+// Variables for Action 'Run_auto'
+WholeTurn				:= 61440;		
+currDirection			:=0;
+currPosition			:=0;
+rstep					:=0;
+lastDir					:=0;
+
+// Variables for Action "Init_auto"
+step					:=0;
+InitReference			:=0;
+
+// Variables for Action 'Manual'
+mStep					:=0;
+posStarted				:=0;
+
+// Variables for Action Data_handle
+deg						:=0;
+deg_real				:=0;
+deg_old					:=0;
+newMission(CLK := 0);
+newMissionBool			:=0;
+MissionTimer(IN := 0, PT := T#0S);
+Mission_old				:=0;
+
+STOP := 1;</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD STOP : BOOL
+VAR_INPUT
+END_VAR
+</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK CE_Switch
+VAR_INPUT
+	iDetect					: BOOL;			// Detector at a certain position of the switch (needed to get the exact position)
+	iLB						: BOOL;			// Lightbarrier (detects bottles in switch)
+END_VAR
+VAR
+	// Variables for Action 'Run_auto'
+	WholeTurn				: UINT 	:= 61440;		//61440=15*4096; 15= Gear factor, 4096 = Increments of the motor;
+	currDirection			: SINT;					// currDirection means the current directions in numbers from 1-4 DEFINITION: CE_Switch/Run_auto
+	currPosition			: DINT;					// current Position 
+	rstep					: INT;					// var for switch case
+	lastDir					: SINT;					// saves the last direction order
+	
+	// Variables for Action "Init_auto"
+	step					: INT;
+	InitReference			: DINT;					//saves the init position forever; gvl_data needs this
+	
+	// Variables for Action 'Manual'
+	mStep					: INT;
+	posStarted				: INT;
+	
+	// Variables for Action Data_handle
+	deg						: REAL;			// degrees of switch		
+	deg_real				: DINT;			// safes real degrees, not only 0-&gt;360
+	deg_old					: DINT;			// remembers old degrees
+	newMission				: R_TRIG;		// detects a new mission; means the switch changes its direction
+	newMissionBool			: BOOL;			
+	MissionTimer			: TON;			// counts seconds since last move of siwtch
+	Mission_old				: INT;			// remembers last amount of missions 
+	RunTimer				: TON;			// timer to measure the time the motor is working and the time he is in standby
+	lastTime				: TIME;			// remembers last time
+
+END_VAR
+VAR_OUTPUT
+	public_data				: Switch_Data;
+END_VAR
+VAR_IN_OUT
+	Dinterface				: Driver_Interface;
+	CGinterface				: CG_Interface;
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>b260bed6-a2b7-4e3a-9e18-85c5bb50029c</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="CE_Switch" ObjectId="b260bed6-a2b7-4e3a-9e18-85c5bb50029c">
+          <Object Name="Data_handle" ObjectId="46e5cda4-0e65-45af-91fc-9f9456eb4b7d" />
+          <Object Name="Init_Auto" ObjectId="5c5b0bfa-fa95-4992-ab1b-22d359bdb90a" />
+          <Object Name="Manual" ObjectId="8d2313a5-41c5-4a42-8811-6b20c725c230" />
+          <Object Name="Run_Auto" ObjectId="6d12e162-6d6b-4ab4-9fec-e47f88d449ad" />
+          <Object Name="STOP" ObjectId="20a80080-eac2-4d9a-b768-938ccedaaabb" />
+        </Object>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

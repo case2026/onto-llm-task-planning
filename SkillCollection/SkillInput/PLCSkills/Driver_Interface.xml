@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="Beckhoff Automation GmbH" productName="TwinCAT PLC Control" productVersion="3.5.13.21" creationDateTime="2026-03-15T10:20:27.8684075" />
+  <contentHeader name="HBFG_PLC" modificationDateTime="2026-03-15T10:20:27.8684075">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes>
+      <dataType name="Driver_Interface">
+        <baseType>
+          <struct>
+            <variable name="Initialized">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> FROM DRIVER to CE</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Error">
+              <type>
+                <DINT />
+              </type>
+            </variable>
+            <variable name="Pos_ist">
+              <type>
+                <DINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Current Position </xhtml>
+              </documentation>
+            </variable>
+            <variable name="iOp">
+              <type>
+                <DINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Current Mode</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Mode">
+              <type>
+                <derived name="MODES" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Mode we want the switch to be in</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Pos_soll">
+              <type>
+                <DINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Position where the motor should drive to (needed for siwtches)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Speed_soll">
+              <type>
+                <DINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Speed we want the motor to rotate with</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Acc_soll">
+              <type>
+                <DINT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Acc we want the motor to have</xhtml>
+              </documentation>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE Driver_Interface :
+STRUCT
+	// FROM DRIVER to CE
+	Initialized		: BOOL;
+	Error			: DINT;			
+	Pos_ist			: DINT;			// Current Position 
+	iOp				: DINT;			// Current Mode
+	
+	// FROM CE to DRIVER
+	Mode			: MODES;		// Mode we want the switch to be in
+	Pos_soll		: DINT;			// Position where the motor should drive to (needed for siwtches)
+	Speed_soll		: DINT;			// Speed we want the motor to rotate with
+	Acc_soll		: DINT;			// Acc we want the motor to have
+	
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>b3b34838-40b2-4594-9e95-59fa1b368b4a</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+    </dataTypes>
+    <pous />
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="Driver_Interface" ObjectId="b3b34838-40b2-4594-9e95-59fa1b368b4a" />
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

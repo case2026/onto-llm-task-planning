@@ -1,0 +1,70 @@
+{
+    "SkillList": [
+      {
+        "SkillName": "Driver_JVL",
+        "restrictedBy_Capability": "Velocity, position, and acceleration control of JVL motors",
+        "hasSkillParameter": [
+          "Dinterface.Initialized",
+          "Dinterface.Mode",
+          "Dinterface.iOp",
+          "Dinterface.Pos_ist",
+          "Dinterface.error",
+          "Dinterface.Pos_soll",
+          "Dinterface.Speed_soll",
+          "Dinterface.Acc_soll"
+        ],
+        "behaviorConformsTo": ["INIT", "RUN_pos", "RUN_vel", "STOP"]
+      },
+      {
+        "SkillName": "Driver_JVL_EC4",
+        "restrictedBy_Capability": "Velocity, position, and acceleration control of JVL_EC4 motors",
+        "hasSkillParameter": [
+          "Dinterface.Initialized",
+          "Dinterface.Mode",
+          "Dinterface.iOp",
+          "Dinterface.Pos_ist",
+          "Dinterface.error",
+          "Dinterface.Pos_soll",
+          "Dinterface.Speed_soll",
+          "Dinterface.Acc_soll"
+        ],
+        "behaviorConformsTo": ["INIT", "RUN_pos", "RUN_vel", "STOP"]
+      },
+      {
+        "SkillName": "CE_Conveyor",
+        "restrictedBy_Capability": "Controls a conveyor movement based on the target of a bottle",
+        "hasSkillParameter": [
+          "CGinterface.MODES",
+          "CGinterface.C_init",
+          "CGinterface.C_LBL",
+          "CGinterface.C_LBR",
+          "CGinterface.C_move",
+          "Dinterface.INITIALIZED"
+        ],
+        "behaviorConformsTo": ["INIT", "RUN", "STOP"]
+      },
+      {
+        "SkillName": "CE_Switch",
+        "restrictedBy_Capability": "Controls a switch movement based on the target of a bottle",
+        "hasSkillParameter": [
+          "CGinterface.S_Init",
+          "CGinterface.MODES",
+          "CGinterface.S_Ready",
+          "CGinterface.S_Dir",
+          "CGinterface.mSwitchData.reset",
+          "CGinterface.S_LB"
+        ],
+        "behaviorConformsTo": ["INIT_Auto", "Run_Auto", "Manual", "STOP"]
+      },
+      {
+        "SkillName": "DirectionControl",
+        "restrictedBy_Capability": "Defines the direction of the bottle movement based on the bottle target for CG1",
+        "hasSkillParameter": [
+          "CSinterface.CG1_Init",
+          "CSinterface.Mode",
+          "CSinterface.Group1_ready"
+        ],
+        "behaviorConformsTo": ["AUTO", "CLEAR", "STOP", "MANUAL"]
+      }
+    ]
+  }

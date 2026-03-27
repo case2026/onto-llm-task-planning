@@ -1,0 +1,555 @@
+{
+    "AutonomousRobotList": [
+      {
+        "AutonomousRobotName": "Franka",
+        "Comment": "Franka Emika Panda 7-DOF robot arm.",
+        "consistsOf_Actuator": [
+          "FrankaDefaultGripper",
+          "FrankaInwardGripper",
+          "FrankaClampGripper",
+          "FrankaParallelGripper",
+          "FrankaOutwardGripper"
+        ],
+        "provides_Capability": {
+          "grasp_object_with_FrankaClampSmallGripper": {
+            "ConstrainedBy_CapabilityConstraint": "GraspConstraint_FrankaClampSmallGripper",
+            "references_Property": {
+              "FrankaClampSmallGripper_GraspInterface": {
+                "Definition": "GraspInterface property consists of shape, contact type, grasp length, and grasp height.",
+                "StrokeMin": "14",
+                "StrokeMax": "98",
+                "GraspShape": "screw",
+                "GraspHeight": "40",
+                "GraspSurface": "none",
+                "GraspMaterial": "none"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "MechatronicSystemList": [
+    {
+      "MechatronicSystemName": "MyJoghurt",
+      "Comment": "A demonstrator for making yogurt.",
+      "consistsOf_Module": 
+      {
+        "LogisticSystem": {
+          "consistsOf_Component": {
+            "Actuator": ["C1_1", "C1_2", "C1_3", "C1_4", "C1_5", "C1_6", "C1_7", "C2_1", "C2_2", "C2_3", "C2_4", "C2_5", "C2_6", "C2_7", "C2_8", "C2_9", "C3_1", "C3_2", "C3_3", "C3_4", "C3_5", 
+            "S1_1", "S1_2", "S2_1", "S2_2", "S2_3", "S2_4", "S2_5", "S3_1", "S3_2", "S3_4","FillingStation1", "FillingStation2"],
+            "Sensor": ["C1_1LBr", "C1_2LBr", "C1_3LBl", "C1_3LBr", "C1_4LBl", "C1_4LBr", "C1_5LBl", "C1_5LBr", "C1_6LBl", "C1_7LBr", 
+            "C2_1LBr", "C2_3LBl", "C2_3LBr", "C2_4LBl", "C2_4LBr", "C2_5LBl", "C2_5LBr", "C2_6LBl", "C2_6LBr", "C2_7LBl", "C2_7LBr", "C2_8LBl", "C2_9LBl", "C2_9LBr", 
+            "C3_1LBr", "C3_2LBl", "C3_2LBr", "C3_3LBl", "C3_3LBr", "C3_4LBl", "C3_4LBr", "C3_5LBl"]
+          }
+        }
+      },
+      "provides_Capability": {
+        "Filling_through_FillingStation1": {
+          "ConstrainedBy_CapabilityConstraint": "FillingConstraint_FillingStation1",
+          "references_Property": {
+            "NeighborInterface_FillingStation1_C1_2": {
+              "LocateIn": "C1_2",
+              "EstimatedTime": "3"
+            }
+          }
+        },
+        "Filling_through_FillingStation2": {
+          "ConstrainedBy_CapabilityConstraint": "FillingConstraint_FillingStation2",
+          "references_Property": {
+            "NeighborInterface_FillingStation2_C1_6": {
+              "LocateIn": "C1_6",
+              "EstimatedTime": "3"
+            }
+          }
+        },
+        "Transport_through_C1_1": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C1_1",
+          "references_Property": {
+            "NeighborInterface_C1_1_S2_1": {
+              "Neighbor": "S2_1",
+              "EstimatedTime": "4.4"
+            },
+            "NeighborInterface_C1_1_C1_2":{
+              "Neighbor": "C1_2",
+              "EstimatedTime": "4.4"
+            }
+          }
+        },
+        "Transport_through_C1_2": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C1_2",
+          "references_Property": {
+            "NeighborInterface_C1_2_C1_1": {
+              "Neighbor": "C1_1",
+              "EstimatedTime": "12.56"
+            },
+            "NeighborInterface_C1_2_S1_1":{
+              "Neighbor":"S1_1",
+              "EstimatedTime": "12.56"
+            }
+          }
+        },
+        "Transport_through_C1_3": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C1_3",
+          "references_Property": {
+            "NeighborInterface_C1_3_S1_1": {
+              "Neighbor": "S1_1",
+              "EstimatedTime": "4.06"
+            },
+            "NeighborInterface_C1_3_S2_2":{
+              "Neighbor":"S2_2",
+              "EstimatedTime": "4.06"
+            }
+          }
+        },
+        "Transport_through_C1_4": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C1_4",
+          "references_Property": {
+            "NeighborInterface_C1_4_S1_1": {
+              "Neighbor": "S1_1",
+              "EstimatedTime": "9.33"
+            },
+            "NeighborInterface_C1_4_S1_2":{
+              "Neighbor":"S1_2",
+              "EstimatedTime": "9.33"
+            }
+          }
+        },
+        "Transport_through_C1_5": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C1_5",
+          "references_Property": {
+            "NeighborInterface_C1_5_S1_1": {
+              "Neighbor": "S1_2",
+              "EstimatedTime": "4.06"
+            },
+            "NeighborInterface_C1_5_S2_4":{
+              "Neighbor":"S2_4",
+              "EstimatedTime": "4.06"
+            }
+          }
+        },
+        "Transport_through_C1_6": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C1_6",
+          "references_Property": {
+            "NeighborInterface_C1_6_S1_2": {
+              "Neighbor": "S1_2",
+              "EstimatedTime": "12.56"
+            },
+            "NeighborInterface_C1_6_C1_7":{
+              "Neighbor":"C1_7",
+              "EstimatedTime": "12.56"
+            }
+          }
+        },
+        "Transport_through_C1_7": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C1_7",
+          "references_Property": {
+            "NeighborInterface_C1_7_C1_6": {
+              "Neighbor": "C1_6",
+              "EstimatedTime": "4.4"
+            },
+            "NeighborInterface_C1_7_S2_5":{
+              "Neighbor":"S2_5",
+              "EstimatedTime": "4.4"
+            }
+          }
+        },
+        "Transport_through_C2_1": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C2_1",
+          "references_Property": {
+            "NeighborInterface_C2_1_C2_2": {
+              "Neighbor": "C2_2",
+              "EstimatedTime": "4.1"
+            },
+            "NeighborInterface_C2_1_S2_1":{
+              "Neighbor":"S2_1",
+              "EstimatedTime": "4.1"
+            }
+          }
+        },
+        "Transport_through_C2_2": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C2_2",
+          "references_Property": {
+            "NeighborInterface_C2_2_C2_1": {
+              "Neighbor": "C2_1",
+              "EstimatedTime": "4.96"
+            },
+            "NeighborInterface_C2_2_C3_1":{
+              "Neighbor":"C3_1",
+              "EstimatedTime": "4.96"
+            }
+          }
+        },
+        "Transport_through_C2_3": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C2_3",
+          "references_Property": {
+            "NeighborInterface_C2_3_S2_1": {
+              "Neighbor": "S2_1",
+              "EstimatedTime": "12.45"
+            },
+            "NeighborInterface_C2_3_S2_2":{
+              "Neighbor":"S2_2",
+              "EstimatedTime": "12.45"
+            }
+          }
+        },
+        "Transport_through_C2_4": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C2_4",
+          "references_Property": {
+            "NeighborInterface_C2_4_S2_2": {
+              "Neighbor": "S2_3",
+              "EstimatedTime": "4.23"
+            },
+            "NeighborInterface_C2_4_S2_3":{
+              "Neighbor":"S2_3",
+              "EstimatedTime": "4.23"
+            }
+          }
+        },
+        "Transport_through_C2_5": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C2_5",
+          "references_Property": {
+              "NeighborInterface_C2_5_S2_3": {
+              "Neighbor": "S2_3",
+              "EstimatedTime": "4.06"
+            },
+            "NeighborInterface_C2_5_S3_2":{
+              "Neighbor":"S3_2",
+              "EstimatedTime": "4.06"
+            }
+          }
+        },
+        "Transport_through_C2_6": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C2_6",
+          "references_Property": {
+            "NeighborInterface_C2_6_S2_3": {
+              "Neighbor": "S2_3",
+              "EstimatedTime": "4.23"
+            },
+            "NeighborInterface_C2_6_S2_4":{
+              "Neighbor":"S2_4",
+              "EstimatedTime": "4.23"
+            }
+          }
+        },
+        "Transport_through_C2_7": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C2_7",
+          "references_Property": {
+            "NeighborInterface_C2_7_S2_4": {
+              "Neighbor": "S2_4",
+              "EstimatedTime": "12.45"
+            },
+            "NeighborInterface_C2_7_S2_5":{
+              "Neighbor":"S2_5",
+              "EstimatedTime": "12.45"
+            }
+          }
+        },
+        "Transport_through_C2_8": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C2_8",
+          "references_Property": {
+            "NeighborInterface_C2_8_S2_5": {
+              "Neighbor": "S2_5",
+              "EstimatedTime": "4.1"
+            },
+            "NeighborInterface_C2_8_C2_9":{
+              "Neighbor":"C2_9",
+              "EstimatedTime": "4.1"
+            }
+          }
+        },
+        "Transport_through_C2_9": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C2_9",
+          "references_Property": {
+            "NeighborInterface_C2_9_C2_8": {
+              "Neighbor": "C2_8",
+              "EstimatedTime": "4.96"
+            },
+            "NeighborInterface_C2_9_C3_6":{
+              "Neighbor":"C3_6",
+              "EstimatedTime": "4.96"
+            }
+          }
+        },
+        "Transport_through_C3_1": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C3_1",
+          "references_Property": {
+            "NeighborInterface_C3_1_C2_2": {
+              "Neighbor": "C2_2",
+              "EstimatedTime": "18.9"
+            },
+            "NeighborInterface_C3_1_S3_1":{
+              "Neighbor":"S3_1",
+              "EstimatedTime": "18.9"
+            }
+          }
+        },
+        "Transport_through_C3_2": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C3_2",
+          "references_Property": {
+            "NeighborInterface_C3_2_Input": {
+              "Neighbor": "Input",
+              "EstimatedTime": "4.55"
+            },
+            "NeighborInterface_C3_2_S3_1":{
+              "Neighbor":"S3_1",
+              "EstimatedTime": "4.55"
+            }
+          }
+        },
+        "Transport_through_C3_3": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C3_3",
+          "references_Property": {
+            "NeighborInterface_C3_3_S3_1": {
+              "Neighbor": "S3_1",
+              "EstimatedTime": "4.23"
+            },
+            "NeighborInterface_C3_3_S3_2":{
+              "Neighbor":"S3_2",
+              "EstimatedTime": "4.23"
+            }
+          }
+        },
+        "Transport_through_C3_4": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C3_4",
+          "references_Property": {
+              "NeighborInterface_C3_4_S3_2": {
+              "Neighbor": "S3_2",
+              "EstimatedTime": "4.23"
+            },
+            "NeighborInterface_C3_4_S3_4":{
+              "Neighbor":"S3_4",
+              "EstimatedTime": "4.23"
+            }
+          }
+        },  
+        "Transport_through_C3_5": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C3_5",
+          "references_Property": {
+            "NeighborInterface_C3_5_S3_4": {
+              "Neighbor": "S3_4",
+              "EstimatedTime": "5.95"
+            },
+            "NeighborInterface_C3_5_Output":{
+              "Neighbor":"Output",
+              "EstimatedTime": "5.95"
+            }
+          }
+        },
+        "Transport_through_C3_6": {
+          "ConstrainedBy_CapabilityConstraint": "TransportConstraint_C3_6",
+          "references_Property": {
+            "NeighborInterface_C3_6_C2_9": {
+              "Neighbor": "C2_9",
+              "EstimatedTime": "18.9"
+            },
+            "NeighborInterface_C3_6_S3_4":{
+              "Neighbor":"S3_4",
+              "EstimatedTime": "18.9"
+            }
+          }
+        },
+        "Rotate_through_S1_1": {
+          "ConstrainedBy_CapabilityConstraint": "RotateConstraint_S1_1",
+          "references_Property": {
+            "NeighborInterface_S1_1_C1_2": {
+              "Neighbor": "C1_2",
+              "Direction": "west",
+              "EstimatedTime": "1.14"
+            },
+            "NeighborInterface_S1_1_C1_3":{
+              "Neighbor":"C1_3",
+              "Direction": "south",
+              "EstimatedTime": "1.14"
+            },
+            "NeighborInterface_S1_1_C1_4":{
+              "Neighbor":"C1_4",
+              "Direction": "east",
+              "EstimatedTime": "1.14"
+            }
+          }
+        },
+        "Rotate_through_S1_2": {
+          "ConstrainedBy_CapabilityConstraint": "RotateConstraint_S1_2",
+          "references_Property": {
+              "NeighborInterface_S1_2_C1_4": {
+              "Neighbor": "C1_4",
+              "Direction": "west",
+              "EstimatedTime": "1.14"
+            },
+            "NeighborInterface_S1_2_C1_5":{
+              "Neighbor":"C1_5",
+              "Direction": "south",
+              "EstimatedTime": "1.14"
+            },
+            "NeighborInterface_S1_2_C1_6":{
+              "Neighbor":"C1_6",
+              "Direction": "east",
+              "EstimatedTime": "1.14"
+            }
+          }
+        },
+        "Rotate_through_S2_1": {
+          "ConstrainedBy_CapabilityConstraint": "RotateConstraint_S2_1",
+          "references_Property": {
+            "NeighborInterface_S2_1_C2_1": {
+              "Neighbor": "C2_1",
+              "Direction": "west",
+              "EstimatedTime": "1.14"
+            },
+            "NeighborInterface_S2_1_C1_1":{
+              "Neighbor":"C1_1",
+              "Direction": "north",
+              "EstimatedTime": "1.14"
+            },
+            "NeighborInterface_S2_1_C2_3":{
+              "Neighbor":"C2_3",
+              "Direction": "east",
+              "EstimatedTime": "1.14"
+            }
+          }
+        },
+        "Rotate_through_S2_2": {
+          "ConstrainedBy_CapabilityConstraint": "RotateConstraint_S2_2",
+          "references_Property": {
+            "NeighborInterface_S2_2_C2_3": {
+              "Neighbor": "C2_3",
+              "Direction": "west",
+              "EstimatedTime": "1.14"
+            },
+            "NeighborInterface_S2_2_C1_3":{
+              "Neighbor":"C1_3",
+              "Direction": "north",
+              "EstimatedTime": "1.14"
+            },
+            "NeighborInterface_S2_2_C2_4":{
+              "Neighbor":"C2_4",
+              "Direction": "east",
+              "EstimatedTime": "1.14"
+            }
+          }
+        },
+        "Rotate_through_S2_3": {
+          "ConstrainedBy_CapabilityConstraint": "RotateConstraint_S2_3",
+          "references_Property": {
+            "NeighborInterface_S2_3_C2_4": {
+              "Neighbor": "C2_4",
+              "Direction": "west",
+              "EstimatedTime": "1.14"
+            },
+            "NeighborInterface_S2_3_C2_5":{
+              "Neighbor":"C2_5",
+              "Direction": "south",
+              "EstimatedTime": "1.14"
+            },
+            "NeighborInterface_S2_3_C2_6":{
+              "Neighbor":"C2_6",
+              "Direction": "east",
+              "EstimatedTime": "1.14"
+            }
+          }
+        },
+        "Rotate_through_S2_4": {
+          "ConstrainedBy_CapabilityConstraint": "RotateConstraint_S2_4",
+          "references_Property": {
+            "NeighborInterface_S2_4_C2_6": {
+              "Neighbor": "C2_6",
+              "Direction": "west",
+              "EstimatedTime": "1.14"
+            },
+            "NeighborInterface_S2_4_C1_5":{
+              "Neighbor":"C1_5",
+              "Direction": "north",
+              "EstimatedTime": "1.14"
+            },
+            "NeighborInterface_S2_4_C2_7":{
+              "Neighbor":"C2_7",
+              "Direction": "east",
+              "EstimatedTime": "1.14"
+            }
+          }
+        },
+        "Rotate_through_S2_5": {
+          "ConstrainedBy_CapabilityConstraint": "RotateConstraint_S2_5",
+          "references_Property": {
+            "NeighborInterface_S2_5_C2_7": {
+              "Neighbor": "C2_7",
+              "Direction": "west",
+              "EstimatedTime": "1.14"
+            },
+            "NeighborInterface_S2_5_C1_7":{
+              "Neighbor":"C1_7",
+              "Direction": "north",
+              "EstimatedTime": "1.14"
+            },
+            "NeighborInterface_S2_5_C2_8":{
+              "Neighbor":"C2_8",
+              "Direction": "east",
+              "EstimatedTime": "1.14"
+            }
+          }
+        },
+        "Rotate_through_S3_1": {
+          "ConstrainedBy_CapabilityConstraint": "RotateConstraint_S3_1",
+          "references_Property": {
+            "NeighborInterface_S3_1_C3_1": {
+              "Neighbor": "C3_1",
+              "Direction": "west",
+              "EstimatedTime": "1.14"
+            },
+            "NeighborInterface_S3_1_C3_2":{
+              "Neighbor":"C3_2",
+              "Direction": "south",
+              "EstimatedTime": "1.14"
+            },
+            "NeighborInterface_S3_1_C3_3":{
+              "Neighbor":"C3_3",
+              "Direction": "east",
+              "EstimatedTime": "1.14"
+            }
+          }
+        },
+        "Rotate_through_S3_2": {
+          "ConstrainedBy_CapabilityConstraint": "RotateConstraint_S3_2",
+          "references_Property": {
+            "NeighborInterface_S3_2_C3_3": {
+              "Neighbor": "C3_3",
+              "Direction": "west",
+              "EstimatedTime": "1.14"
+            },
+            "NeighborInterface_S3_2_C2_5":{
+              "Neighbor":"C2_5",
+              "Direction": "north",
+              "EstimatedTime": "1.14"
+            },
+            "NeighborInterface_S3_2_C3_4":{
+              "Neighbor":"C3_4",
+              "Direction": "east",
+              "EstimatedTime": "1.14"
+            }
+          }
+        },  
+        "Rotate_through_S3_4": {
+          "ConstrainedBy_CapabilityConstraint": "RotateConstraint_S3_4",
+          "references_Property": {
+            "NeighborInterface_S3_4_C3_4": {
+              "Neighbor": "C3_4",
+              "Direction": "west",
+              "EstimatedTime": "1.14"
+            },
+            "NeighborInterface_S3_4_C3_5":{
+              "Neighbor":"C3_5",
+              "Direction": "south",
+              "EstimatedTime": "1.14"
+            },
+            "NeighborInterface_S3_4_C3_6":{
+              "Neighbor":"C3_6",
+              "Direction": "east",
+              "EstimatedTime": "1.14"
+            }
+            } 
+          }
+        }
+       }
+  ]
+  }

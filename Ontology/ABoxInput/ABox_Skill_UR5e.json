@@ -1,0 +1,208 @@
+{
+    "SkillList": [
+      {
+        "SkillName": "move_ee_to_xyz",
+        "restrictedBy_Capability": "Plan and execute a motion with MoveIt to a target position (keep default orientation).",
+        "hasSkillParameter": [
+          "target_position"
+        ],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "move_cartesian",
+        "restrictedBy_Capability": "Execute a Cartesian path to the target pose.",
+        "hasSkillParameter": [
+          "pose_name"
+        ],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "move_cartesian_relative",
+        "restrictedBy_Capability": "Move the robot end-effector along a specified direction (x, y, or z) by a given length. The function computes a new pose offset in the given direction and executes the Cartesian path.",
+        "hasSkillParameter": [
+          "direction",
+          "length"
+        ],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "move_top",
+        "restrictedBy_Capability": "Lift current end-effector pose by +0.1m on Z for safety.",
+        "hasSkillParameter": [],
+        "consistsOf_AtomicSkill": [
+          "move_cartesian"
+        ]
+      },
+      {
+        "SkillName": "move_down",
+        "restrictedBy_Capability": "Lift current end-effector pose by -0.1m on Z for safety.",
+        "hasSkillParameter": [],
+        "consistsOf_AtomicSkill": [
+          "move_cartesian"
+        ]
+      },
+      {
+        "SkillName": "move_cartesian_safe",
+        "restrictedBy_Capability": "Go via a safe pose, then to the target pose.",
+        "hasSkillParameter": [
+          "target_position"
+        ],
+        "consistsOf_AtomicSkill": [
+          "move_cartesian"
+        ]
+      },
+      {
+        "SkillName": "move_joint",
+        "restrictedBy_Capability": "Move to a specific joint configuration.",
+        "hasSkillParameter": [
+          "joint_angles"
+        ],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "homing",
+        "restrictedBy_Capability": "Return UR5e to a predefined home joint configuration.",
+        "hasSkillParameter": [],
+        "consistsOf_AtomicSkill": [
+          "move_joint"
+        ]
+      },
+      {
+        "SkillName": "move_gripper",
+        "restrictedBy_Capability": "Activate and control the Robotiq gripper.",
+        "hasSkillParameter": [
+          "position",
+          "speed",
+          "force"
+        ],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "open_gripper",
+        "restrictedBy_Capability": "Open the gripper fully.",
+        "hasSkillParameter": [
+          "position",
+          "speed",
+          "force"
+        ],
+        "consistsOf_AtomicSkill": [
+          "move_gripper"
+        ]
+      },
+      {
+        "SkillName": "grasp_with_tool_cube",
+        "restrictedBy_Capability": "Grasp with the tool cube.",
+        "hasSkillParameter": [
+          "position",
+          "speed",
+          "force"
+        ],
+        "consistsOf_AtomicSkill": [
+          "move_gripper"
+        ]
+      },
+      {
+        "SkillName": "grasp_without_tool_cube",
+        "restrictedBy_Capability": "Grasp without the tool cube.",
+        "hasSkillParameter": [
+          "position",
+          "speed",
+          "force"
+        ],
+        "consistsOf_AtomicSkill": [
+          "move_gripper"
+        ]
+      },
+      {
+        "SkillName": "grasp_tool_cube",
+        "restrictedBy_Capability": "Grasp the tool cube.",
+        "hasSkillParameter": [
+          "position",
+          "speed",
+          "force"
+        ],
+        "consistsOf_AtomicSkill": [
+          "move_gripper"
+        ]
+      },
+      {
+        "SkillName": "open_tool_cube",
+        "restrictedBy_Capability": "Open the tool cube.",
+        "hasSkillParameter": [
+          "position",
+          "speed",
+          "force"
+        ],
+        "consistsOf_AtomicSkill": [
+          "move_gripper"
+        ]
+      },
+      {
+        "SkillName": "rotate_joint",
+        "restrictedBy_Capability": "Rotate a given joint by `angle` degrees (1-based index).",
+        "hasSkillParameter": [
+          "angle",
+          "joint_index"
+        ],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "rotate_joint_iterations",
+        "restrictedBy_Capability": "Rotate joint-6 by a given degree amount.",
+        "hasSkillParameter": [
+          "delta_degree",
+          "iterations"
+        ],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "press",
+        "restrictedBy_Capability": "Press down until reaching the given force threshold or distance.",
+        "hasSkillParameter": [
+          "force_threshold",
+          "press_distance"
+        ],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "press_force",
+        "restrictedBy_Capability": "Press along Z until the measured force exceeds the threshold.",
+        "hasSkillParameter": [
+          "force_threshold"
+        ],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "push",
+        "restrictedBy_Capability": "Push along a given axis until force threshold or distance is reached.",
+        "hasSkillParameter": [
+          "force_threshold",
+          "direction",
+          "push_distance"
+        ],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "gear_engagement",
+        "restrictedBy_Capability": "Attempt gear engagement: press down; if collision force exceeded, rotate joint-6 slightly and retry.",
+        "hasSkillParameter": [
+          "force_threshold",
+          "move_step",
+          "max_down",
+          "rotate_degree"
+        ],
+        "consistsOf_AtomicSkill": [
+          "move_cartesian_relative",
+          "rotate_joint_iterations"
+        ]
+      },
+      {
+        "SkillName": "insertion",
+        "restrictedBy_Capability": "Perform insertion by switching to remote control, executing the insertion URP program, and switching back.",
+        "hasSkillParameter": [
+          "deep"
+        ],
+        "consistsOf_AtomicSkill": []
+      }
+    ]
+  }

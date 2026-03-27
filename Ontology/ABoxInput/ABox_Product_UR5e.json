@@ -1,0 +1,285 @@
+{
+    "ProductList": [
+    {
+      "ProductName": "Base",
+      "Comment": "Base plate component with multiple hole sizes to hold shafts and screws.",
+      "hasProperty": { 
+        "HoleSmallInterface": 
+        {
+          "Definition": "HoleSmallInterface property consists of shape, contact type, diameter, and depth.",
+          "Shape": "circle",
+          "ContactType": "insert_Female",
+          "Diameter": "21",
+          "Depth": "38.4",
+          "ContactProcess": "insert"
+        },
+        "HoleLargeInterface": 
+        {
+          "Definition": "HoleLargeInterface property consists of shape, contact type, side length, and height.",
+          "Shape": "circle",
+          "ContactType": "insert_Female",
+          "Diameter": "26",
+          "Depth": "53.6",
+          "ContactProcess": "insert"
+        },
+        "HoleScrewInterface": 
+        {
+          "Definition": "HoleScrewInterface property consists of shape, contact type, diameter.",
+          "Shape": "thread",
+          "ContactType": "insert_Female",
+          "Diameter": "25.5",
+          "Depth": "38.4",
+          "ContactProcess": "screw"
+        }
+      }
+    },
+
+
+
+
+
+    {
+      "ProductName": "Tape",
+      "Comment": "Tape for sticking used in office.",
+      "hasProperty": {
+        "HoleInterface": 
+        {
+          "Definition": "HoleInterface property consists of shape, contact type, side length, and height.",
+          "Shape": "circle",
+          "ContactType": "insert_Female",
+          "Diameter": "25.5",
+          "Depth": "15",
+          "ContactProcess": "insert"
+        },
+        "GraspInterface": 
+        {
+          "Definition": "GraspInterface property consists of shape, contact type, grasp diameter, and grasp height.",
+          "GraspLength": "40",
+          "GraspHeight": "15",
+          "GraspShape": "circle",
+          "GraspSurface": "none",
+          "GraspMaterial": "none",
+          "GraspProcess": "grasp"
+        }
+      }
+    },
+    {
+      "ProductName": "TapeCover",
+      "Comment": "Cover for tape.",
+      "hasProperty": {
+        "PegInterface": 
+        {
+          "Definition": "PegInterface property consists of shape, contact type, diameter, and depth.",
+          "Shape": "circle",
+          "ContactType": "insert_Male",
+          "Diameter": "21.85",
+          "Length": "4.7",
+          "ContactProcess": "insert"
+        },
+        "GraspInterface": 
+        {
+          "Definition": "GraspInterface property consists of shape, contact type, grasp diameter, and grasp height.",
+          "GraspLength": "35",
+          "GraspHeight": "2.5",
+          "GraspShape": "none",
+          "GraspSurface": "smooth",
+          "GraspMaterial": "none",
+          "GraspProcess": "suction"
+        }
+      }
+    },
+    {
+      "ProductName": "TapeBase",
+      "Comment": "Base of tape.",
+      "hasProperty": {
+        "PegInterface": 
+        {
+          "Definition": "PegInterface property consists of shape, contact type, diameter, and depth.",
+          "Shape": "circle",
+          "ContactType": "insert_Male",
+          "Diameter": "24.7",
+          "Length": "22.3",
+          "ContactProcess": "insert",
+          "Position": "bottom"
+        },
+        "HoleInterface": 
+        {
+          "Definition": "HoleInterface property consists of shape, contact type, diameter, and depth.",
+          "Shape": "circle",
+          "ContactType": "insert_Female",
+          "Diameter": "22",
+          "Depth": "5",
+          "ContactProcess": "insert",
+          "Position": "top"
+        },
+        "GraspInterface": 
+        {
+          "Definition": "GraspInterface property consists of shape, contact type, grasp diameter, and grasp height.",
+          "GraspLength": "51",
+          "GraspHeight": "27.8",
+          "GraspShape": "square",
+          "GraspSurface": "none",
+          "GraspMaterial": "none",
+          "GraspProcess": "grasp"
+        },
+        "OverallGeometricProperty": 
+        {
+          "Definition": "GeometricProperty property consists of length, width, and height.",
+          "OverallLength": "75",
+          "OverallWidth": "51",
+          "OverallHeight": "28",
+          "ContactType": "place_inside",
+          "ContactProcess": "place"
+        }
+      }
+    },
+    {
+      "ProductName": "Sticker",
+      "Comment": "Sticker for sticking used in office.",
+      "hasProperty": {
+        "GraspInterface": 
+        {
+          "Definition": "GraspInterface property consists of shape, contact type, diameter, and depth.",
+          "GraspLength": "76",
+          "GraspHeight": "4.8",
+          "GraspShape": "none",
+          "GraspSurface": "smooth",
+          "GraspMaterial": "none",
+          "GraspProcess": "suction"
+        },
+        "OverallGeometricProperty": 
+        {
+          "Definition": "GeometricProperty property consists of length, width, and height.",
+          "OverallLength": "76",
+          "OverallWidth": "76",
+          "OverallHeight": "4.8",
+          "ContactType": "place_inside",
+          "ContactProcess": "place"
+        }
+      }
+    },
+    {
+      "ProductName": "Clip",
+      "Comment": "Clip for holding papers used in office.",
+      "hasProperty": {
+        "GraspInterface": 
+        {
+          "Definition": "GraspInterface property consists of shape, contact type, grasp diameter, and grasp height.",
+          "GraspLength": "36",
+          "GraspHeight": "6.6",
+          "GraspShape": "none",
+          "GraspSurface": "none",
+          "GraspMaterial": "magnet",
+          "GraspProcess": "magnetSuction"
+        },
+        "OverallGeometricProperty": 
+        {
+          "Definition": "GeometricProperty property consists of length, width, and height.",
+          "OverallLength": "36",
+          "OverallWidth": "22",
+          "OverallHeight": "6.6",
+          "ContactType": "place_inside",
+          "ContactProcess": "place"
+        }
+      }
+    },
+    {
+      "ProductName": "CaseSmall",
+      "Comment": "Case for containing small stuff.",
+      "hasProperty": {
+        "InsideGeometricProperty": 
+        {
+          "Definition": "InsideGeometricProperty property consists of shape, contact type, diameter, and depth.",
+          "ContactType": "place_inside",
+          "Shape": "square",
+          "InsideLength": "58.4",
+          "InsideWidth": "44.65",
+          "InsideHeight": "12.3",
+          "ContactProcess": "place"
+        },
+        "GraspInterface": 
+        {
+          "Definition": "GraspInterface property consists of shape, contact type, grasp diameter, and grasp height.",
+          "GraspLength": "63.6",
+          "GraspHeight": "20",
+          "GraspShape": "square",
+          "GraspSurface": "none",
+          "GraspMaterial": "none",
+          "GraspProcess": "grasp"
+        },
+        "PressInterface": 
+        {
+          "Definition": "PushInterface property consists of shape, contact type, grasp diameter, and grasp height.",
+          "GraspLength": "20",
+          "GraspHeight": "5",
+          "GraspShape": "none",
+          "GraspSurface": "none",
+          "GraspMaterial": "magnet",
+          "GraspProcess": "press"
+        },
+        "OverallGeometricProperty": 
+        {
+          "Definition": "GeometricProperty property consists of length, width, and height.",
+          "OverallLength": "63.6",
+          "OverallWidth": "50",
+          "OverallHeight": "20",
+          "ContactType": "place_inside",
+          "ContactProcess": "place"
+        }
+      }
+      
+    },
+    {
+      "ProductName": "ContainerDrawer",
+      "Comment": "Container containing all stuff.",
+      "hasProperty": {
+        "InsideGeometricProperty": 
+        {
+          "Definition": "InsideGeometricProperty property consists of shape, contact type, diameter, and depth.",
+          "Shape": "square",
+          "ContactType": "place_inside",
+          "InsideLength": "192",
+          "InsideWidth": "148",
+          "InsideHeight": "64",
+          "ContactProcess": "place"
+        },
+        "DrawerInterface": 
+        {
+          "Definition": "DrawerInterface property consists of shape, contact type, length, width, and height.",
+          "Shape": "square",
+          "ContactType": "insert_Male",
+          "ContactProcess": "push",
+          "Length": "239",
+          "Width": "71",
+          "Height": "158"
+        },
+        "GraspInterface": 
+        {
+          "Definition": "GraspInterface property consists of shape, contact type, grasp diameter, and grasp height.",
+          "GraspLength": "60",
+          "GraspHeight": "1",
+          "GraspShape": "square",
+          "GraspSurface": "none",
+          "GraspMaterial": "none",
+          "GraspProcess": "push"
+        }
+      }
+    },
+    {
+      "ProductName": "ContainerBase",
+      "Comment": "Container containing the drawer.",
+      "hasProperty": {
+        "HoleInterface": 
+        {
+          "Definition": "ContainerInterface property consists of shape, contact type, length, width, and height.",
+          "Shape": "square",
+          "ContactType": "insert_Female",
+          "ContactProcess": "push",
+          "Length": "240",
+          "Width": "72",
+          "Height": "153"
+        }
+      }
+    }
+  ]
+}

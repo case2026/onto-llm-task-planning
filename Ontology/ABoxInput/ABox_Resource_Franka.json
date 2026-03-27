@@ -1,0 +1,101 @@
+{
+  "AutonomousRobotList": [
+    {
+      "AutonomousRobotName": "Franka",
+      "Comment": "Franka Emika Panda 7-DOF robot arm.",
+      "consistsOf_Actuator": [
+        "FrankaDefaultGripper",
+        "FrankaInwardGripper",
+        "FrankaClampGripper",
+        "FrankaParallelGripper",
+        "FrankaOutwardGripper"
+      ],
+      "provides_Capability": {
+        "grasp_object_with_FrankaDefaultGripper": {
+          "ConstrainedBy_CapabilityConstraint": "GraspConstraint_FrankaDefaultGripper",
+          "references_Property": {
+            "FrankaDefaultGripper_GraspInterface": {
+              "Definition": "GraspInterface property consists of shape, contact type, grasp length, and grasp height.",
+              "StrokeMin": "27",
+              "StrokeMax": "110",
+              "GraspShape": "square",
+              "GraspHeight": "70",
+              "GraspSurface": "none",
+              "GraspMaterial": "none"
+            }
+          }
+        },
+        "grasp_object_with_FrankaInwardGripper": {
+          "ConstrainedBy_CapabilityConstraint": "GraspConstraint_FrankaInwardGripper",
+          "references_Property": {
+            "FrankaInwardGripper_GraspInterface": {
+              "Definition": "GraspInterface property consists of shape, contact type, grasp length, and grasp height.",
+              "StrokeMin": "15",
+              "StrokeMax": "40",
+              "GraspShape": "circle",
+              "GraspHeight": "50",
+              "GraspSurface": "none",
+              "GraspMaterial": "none"
+            }
+          }
+        },
+        "grasp_object_with_FrankaClampGripper": {
+          "ConstrainedBy_CapabilityConstraint": "GraspConstraint_FrankaClampGripper",
+          "references_Property": {
+            "FrankaClampGripper_GraspInterface": {
+              "Definition": "GraspInterface property consists of shape, contact type, grasp length, and grasp height.",
+              "StrokeMin": "75",
+              "StrokeMax": "120",
+              "GraspShape": "circle",
+              "GraspHeight": "20",
+              "GraspSurface": "none",
+              "GraspMaterial": "none"
+            }
+          }
+        },
+        "grasp_object_with_FrankaParallelGripper": {
+          "ConstrainedBy_CapabilityConstraint": "GraspConstraint_FrankaParallelGripper",
+          "references_Property": {
+            "FrankaParallelGripper_GraspInterface": {
+              "Definition": "GraspInterface property consists of shape, contact type, grasp length, and grasp height.",
+              "StrokeMin": "15",
+              "StrokeMax": "44",
+              "GraspShape": "square",
+              "GraspHeight": "45",
+              "GraspSurface": "none",
+              "GraspMaterial": "none"
+            }
+          }
+        },
+        "grasp_object_with_FrankaOutwardGripper": {
+          "ConstrainedBy_CapabilityConstraint": "GraspConstraint_FrankaOutwardGripper",
+          "references_Property": {
+            "FrankaOutwardGripper_GraspInterface": {
+              "Definition": "GraspInterface property consists of shape, contact type, grasp length, and grasp height.",
+              "StrokeMin": "16",
+              "StrokeMax": "61",
+              "GraspShape": "circle_hole",
+              "GraspHeight": "40",
+              "GraspSurface": "none",
+              "GraspMaterial": "none"
+            }
+          }
+        },
+        "grasp_object_with_FrankaClampSmallGripper": {
+          "ConstrainedBy_CapabilityConstraint": "GraspConstraint_FrankaClampSmallGripper",
+          "references_Property": {
+            "FrankaClampSmallGripper_GraspInterface": {
+              "Definition": "GraspInterface property consists of shape, contact type, grasp length, and grasp height.",
+              "StrokeMin": "14",
+              "StrokeMax": "98",
+              "GraspShape": "screw",
+              "GraspHeight": "40",
+              "GraspSurface": "none",
+              "GraspMaterial": "none"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

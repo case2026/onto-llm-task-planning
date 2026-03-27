@@ -1,0 +1,100 @@
+{
+    "SkillList": [
+      {
+        "SkillName": "move_joint",
+        "restrictedBy_Capability": "Move the robot to a predefined joint position based on the specified pose name.",
+        "hasSkillParameter": ["pose_name"],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "move_cartesian",
+        "restrictedBy_Capability": "Move the robot to a specified pose using Cartesian path planning.",
+        "hasSkillParameter": ["pose_name"],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "move_cartesian_relative",
+        "restrictedBy_Capability": "Move the robot end-effector along a specified direction (x, y, or z) by a given length.The function computes a new pose offset in the given direction and executes the Cartesian path.",
+        "hasSkillParameter": ["direction", "length"],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "move_down",
+        "restrictedBy_Capability": "Move the robot end-effector downwards along the z-axis by a specified length. This is a specialized version of move_cartesian_relative for the negative z direction.",
+        "hasSkillParameter": ["length"],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "move_top",
+        "restrictedBy_Capability": "Move the robot to a safe pose at a specified height above the current position.",
+        "hasSkillParameter": ["height"],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "move_gripper",
+        "restrictedBy_Capability": "Move the gripper to a specified width at a given speed and force.",
+        "hasSkillParameter": ["width", "speed", "force"],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "grasp_without_tool_cube",
+        "restrictedBy_Capability": "Close the gripper to a specified width at a given speed and force, without using the gripper's fingers. This is used for grasping objects by pressing them against the environment rather than between the gripper fingers.",
+        "hasSkillParameter": ["width", "speed", "force"],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "open_gripper",
+        "restrictedBy_Capability": "Release the gripper to a specified width at a given speed.",
+        "hasSkillParameter": ["width", "speed"],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "grasp_tool_cube",
+        "restrictedBy_Capability": "Change the gripper width to a specified value at a given speed. This is used for adjusting the gripper width for different objects or tasks.",
+        "hasSkillParameter": ["width", "speed"],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "grasp_with_tool_cube",
+        "restrictedBy_Capability": "Close the gripper to a specified width at a given speed and force.",
+        "hasSkillParameter": ["width", "speed", "force"],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "open_tool_cube",
+        "restrictedBy_Capability": "Release the tool cube to a specified width at a given speed.",
+        "hasSkillParameter": ["width", "speed"],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "insertion",
+        "restrictedBy_Capability": "Perform an insertion skill with sinusoidal motion in x/y and downward movement in z.",
+        "hasSkillParameter": ["amplitude_multi", "depth"],
+        "consistsOf_AtomicSkill": ["move_down"]
+      },
+      {
+        "SkillName": "rotate_last_joint",
+        "restrictedBy_Capability": "Rotates the 7th joint of the robot arm by a specified angle.",
+        "hasSkillParameter": ["angle", "duration", "acc"],
+        "consistsOf_AtomicSkill": []
+      },
+      {
+        "SkillName": "rotate_last_joint_iterations",
+        "restrictedBy_Capability": "Executes a screw-like operation by alternating gripper open/close and rotating the 7th joint.",
+        "hasSkillParameter": ["num_iterations"],
+        "consistsOf_AtomicSkill": ["open_tool_cube", "rotate_last_joint", "grasp_with_tool_cube"]
+      },
+      {
+        "SkillName": "screw",
+        "restrictedBy_Capability": "Executes a screw-like operation by alternating gripper open/close and rotating the 7th joint.",
+        "hasSkillParameter": ["amplitude_multi", "depth", "num_iterations"],
+        "consistsOf_AtomicSkill": ["insertion", "rotate_last_joint_iterations"]
+      },
+      {
+        "SkillName": "gear_engagement",
+        "restrictedBy_Capability": "Executes the gear engagement skill by moving down until a target force is reached, then performing a rotation.",
+        "hasSkillParameter": [],
+        "consistsOf_AtomicSkill": ["move_down", "rotate_last_joint"]
+      }
+    ]
+  }

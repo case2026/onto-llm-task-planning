@@ -1,0 +1,91 @@
+Term,Definition,Reference
+CSS: TechnicalProcess,Production-relevant activity at any level of granularity that might affect materials and is performed by resources.,Diedrich2022
+CSS: TechnicalResource,Entity capable of performing functions specified as capabilities and potentially implemented as skills.,Diedrich2022
+CSS: Product,Physical object being used as an input or created as an output of a production process.,Diedrich2022
+CSS: Skill,Executable implementation of an encapsulated (automation) function specified by a capability.,Diedrich2022
+CSS: SkillSequence,A sequence of skills.,Diedrich2022
+CSS: CompoundSkill,An executable implementation of a capability that is composed of more than two simple skills.,Diedrich2022
+CSS: AtomicSkill,"An executable implementation of a capability that is realized directly by atomic actions, without decomposition into further skills.",Diedrich2022
+CSS: SkillInterface,"Access point to configure, control, and monitor a skill.",Diedrich2022
+CSS: SkillParameter,"Data unit to configure, control, and monitor the execution of a skill.",Diedrich2022
+CSS: Service,Description of the commercial aspects and means of provision of offered capabilities.,Diedrich2022
+CSS: ServiceRequester,Demands services under particular commercial aspects by providing either a specification of services or a specification of product requirements.,Diedrich2022
+CSS: ServiceProvider,Provides services and can propose offers to ServiceRequesters.,Diedrich2022
+CSS: ServiceOffer,Proposal for a binding contract from the Service Provider to execute one or more particular services that a ServiceRequester can receive and accept.,Diedrich2022
+CSS: Capability,Implementation-independent specification of a function in industrial production to achieve an effect in the physical or virtual world.,Diedrich2022
+CSS: CapabilityConstraint,Condition imposed on a capability that further details its applicability.,Diedrich2022
+CSS: CapabilitySequence,A sequence of capabilities.,Diedrich2022
+CSS: Property,Quality or characteristic inherent in or ascribed to any CSS model element.,Diedrich2022
+CSS: Precondition,A condition that must hold before a function can be executed.,Diedrich2022
+CSS: Postondition,A condition that must hold after a function has been executed.,Diedrich2022
+CSS: Invariant,A condition that must hold during the execution of a function.,Diedrich2022
+SUMO: Device,An artifact whose purpose is to serve as an instrument in a specific subclass of a process.,CORA2015
+SUMO: Object,Corresponds roughly to the class of ordinary objects.,CORA2015
+SUMO: Process,The class of things that happen and have temporal parts or stages.,CORA2015
+SUMO: Attribute,Qualities that cannot or are chosen not to reify into subclasses of.,CORA2015
+CORAX: Region,"A topographic location, encompassing surfaces of objects, imaginary places, and geographic areas.",CORA2015
+CORAX: PhysicalEnvironment,An object that has at least one specific part: a region in which it is located.,CORA2015
+CORAX: Motion,A agent's process of movement.,CORA2015
+CORAX: RobotMotion,Any process of movement where the agent is a robot and the patient is one of its (robot) parts.,CORA2015
+CORA: Robot,An agentive device purposed to act in the physical world to accomplish tasks.,CORA2015
+POS: CoordinateSystem,An abstract entity used for specifiying location and orientation that is defined in relation to a single reference object.,CORA2015
+POS: GlobalCoordinateSystem,An arbitrary coordinate system chosen by an agent as the global reference frame that constitutes the global coordinate system for that agent,CORA2015
+POS: LocalCoordinateSystem,A coordinate system bounded to a hierarchical structure of coordinate system and that is not at the root of the structure.,CORA2015
+POS: PoseMeasure,A quantity comprising orientation and position.,CORA2015
+POS: QuantitativePose,A PoseMeasure having an OrientationValue and a PositionPoint.,CORA2015
+POS: QuantPoseTransformationFunction,Transformations between quantitative poses.,CORA2015
+POS: PositionMeasure,A measure attributed to a (physical) object describing its position.,CORA2015
+POS: PositionPoint,The quantitative position of an object in a coordinate system projected on the physical space.,CORA2015
+POS: PositionRegion,A qualitative region in a position coordinate system.,CORA2015
+POS: PositionCoordinateSystem,An abstract entity used for specifying location in relation to a reference object.,CORA2015
+POS: PositionTransformationFunction,A function that maps position points into other position points (possibly in another coordinate system).,CORA2015
+POS: OrientationMeasure,A measure attributed to the orientation of a (physical) object.,CORA2015
+POS: OrientationRegion,An abstract region used to represent the qualitative orientation in an OrientationCoordinateSystem.,CORA2015
+POS: OrientationValue,The quantitative orientation of a given object in an orientation coordinate system.,CORA2015
+POS: OrientationCoordinateSystem,An abstract entity used for specifying orientation in relation to a reference object.,CORA2015
+POS: OrientationTransformationFunction,A function that maps OrientationValue to OrientationValue (possibly in another OrientationCoordinateSystem).,CORA2015
+DUL: Quality,A perceivable or measurable particular that inheres in an endurant (object) or perdurant (event/process).,DOLCE2003
+VDI2206: MechatronicSystem,"Integration of mechanical, electric/electronic systems, and associated information processing.",VDI22062021
+VDI2206: Module,A collection of components grouped to fulfill a broader function within the mechatronic system.,VDI22062021
+VDI2206: Component,The smallest replaceable or maintainable parts of the mechatronic system.,VDI22062021
+VDI2206: Sensor,Component for detecting and providing information about the current properties of the basic system and about the environment.,VDI22062021
+VDI2206: Actuator,Component used for the targeted influencing of state variables in mechatronic systems.,VDI22062021
+AuR: AutonomousRobot,"A robot that can sense its environment, plan based on that environment, and act upon that environment with the intent of reaching some task-specific goal without external control.",AUR2022
+AuR: Actuator,An entity that makes some change.,AUR2022
+AuR: CommunicationElement,An entity that passes information between the sender and the recipient.,AUR2022
+AuR: Control,Respond to the input in order to reach some desired output.,AUR2022
+AuR: Estimation,"A process to infer the state, based on sensor information, previous knowledge, and some algorithm.",AUR2022
+AuR: Plan,A proposed arrangement in advance that considers a list of intended steps/actions associated with timing and resources for doing or achieving a goal in the future.,AUR2022
+AuR: ProcessingElement,A computational element with processing capability upon which software artifacts may be deployed for execution.,AUR2022
+AuR: Sensor,"An entity that measures some property of a phenomenon that may be altered/changed by some stimulus to produce, in general, a quantity.",AUR2022
+OPCUA: SkillInterface,A technology-agnostic interface compliant to OPC UA standard to interact with skills.,OPCUA2025
+OPCUA: Object,Node that represents a physical or abstract element of a system.,OPCUA2025
+OPCUA: Method,Callable software function that is a component of an Object.,OPCUA2025
+MQTT: SKillInterface,A technology-agnostic interface compliant to OPC UA standard to interact with skills.,MQTT2025
+MQTT: Client,A program or device that uses MQTT to listen for certain topics that can be reached via the broker.,MQTT2025
+MQTT: Topic,"A hierarchical, UTF‑8 encoded string that serves as the addressing mechanism within the MQTT publish/subscribe protocol.",MQTT2025
+ROS: SKillInterface,A technology-agnostic interface compliant to OPC UA standard to interact with skills.,ROS2025
+ROS: Client,A node that initiates a request to another node (the service) using the ROS request–reply service mechanism.,ROS2025
+ROS: Topic,Named buses over which nodes exchange messages.,ROS2025
+TSP: Task,"A fully instantiated sequence of skills, with specified parameters, characterized as solving a specific goal in the environment.",PEDERSEN2016
+TSP: Skill,High-level building blocks used to compose a robot program or task.,PEDERSEN2016
+TSP: Primitive,A single action performed in relation to the robot system.,PEDERSEN2016
+TSP: SkillParameter,The objects that are relevant for the skill.,PEDERSEN2016
+TSP: Precondition,Conditions that must be satisfied before a robot skill is executed.,PEDERSEN2016
+TSP: Postcondition,Predictions of the outcomes after a robot skill has been executed.,PEDERSEN2016
+ISA88: StateMachine,A model describing the states of a machine and their transitions.,ISA88
+ISA88: State,The current condition of a machine expressed as an ordered procedure or programming routine.,ISA88
+ISA88: Transition,A passage from one state to another.,ISA88
+ISA88: Command,A procedural element that in effect cause a state transition to occur.,ISA88
+ISA88: StateCommand,Procedural elements that in effect cause a state transition to occur.,ISA88
+IEC61360: DataElement,"A formal description of properties that characterize a technical system, consisting of a type description and (optionally) an instance description.",DINEN61360
+IEC61360: TypeDescription,Representation of the characteristics of a physical or logical object that can be used to describe this object.,DINEN61360
+IEC61360: InstanceDescription,Expression of certain values of a property.,DINEN61360
+IEC61360: IdentifyingAttribute,A collection of attributes that identify an information object.,DINEN61360
+IEC61360: RelationalAttribute,A collection of attributes that specify the relationships of an information object to other information objects or classes.,DINEN61360
+IEC61360: SemanticAttribute,A collection of attributes that specify the meaning of an information object.,DINEN61360
+IEC61360: ValueRelatedAttribute,A collection of attributes that specify the value(s) and unit(s) of an information object.,DINEN61360
+IEC61360: ExpressionGoal,"The purpose that a data element expresses, whether a requirement, an assurance, an actual value, or a variable.",DINEN61360
+IEC61360: InterpretationLogic,A logical interpretation of the value.,DINEN61360
+IEC61360: Value,A measurable value of the instance.,DINEN61360
+IEC61360: Quality,Indicates the quality of the value, in means of quality of measure.,DINEN61360

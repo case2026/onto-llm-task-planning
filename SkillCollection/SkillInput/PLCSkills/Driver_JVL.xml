@@ -1,0 +1,354 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="Beckhoff Automation GmbH" productName="TwinCAT PLC Control" productVersion="3.5.13.21" creationDateTime="2026-03-15T10:16:53.7236444" />
+  <contentHeader name="HBFG_PLC" modificationDateTime="2026-03-15T10:16:53.7236444">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="Driver_JVL" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="iMotor">
+              <type>
+                <array>
+                  <dimension lower="0" upper="4" />
+                  <baseType>
+                    <DINT />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Inputs from the drive of the Switch</xhtml>
+              </documentation>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="oMotor">
+              <type>
+                <array>
+                  <dimension lower="0" upper="4" />
+                  <baseType>
+                    <DINT />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Outputs to the drive of the switch</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Public_data">
+              <type>
+                <derived name="JVL_Data" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> just publishing all motor data</xhtml>
+              </documentation>
+            </variable>
+          </outputVars>
+          <localVars>
+            <variable name="oData">
+              <type>
+                <derived name="oMotordata" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Variables for the Motor-Communication </xhtml>
+              </documentation>
+            </variable>
+            <variable name="iData">
+              <type>
+                <derived name="iMotordata" />
+              </type>
+            </variable>
+            <variable name="TONResetError">
+              <type>
+                <derived name="TON" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TIMER</xhtml>
+              </documentation>
+            </variable>
+            <variable name="initStep">
+              <type>
+                <SINT />
+              </type>
+              <initialValue>
+                <simpleValue value="0" />
+              </initialValue>
+            </variable>
+            <variable name="stdSpeed">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="500" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> standart Speed to run the switch</xhtml>
+              </documentation>
+            </variable>
+            <variable name="stdAcc">
+              <type>
+                <INT />
+              </type>
+              <initialValue>
+                <simpleValue value="500" />
+              </initialValue>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> " Acceleration "</xhtml>
+              </documentation>
+            </variable>
+          </localVars>
+          <inOutVars>
+            <variable name="Dinterface">
+              <type>
+                <derived name="Driver_Interface" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Communication with higher Logic (ConveyingElement)</xhtml>
+              </documentation>
+            </variable>
+          </inOutVars>
+        </interface>
+        <actions>
+          <action name="INIT">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT (iData.iOp = 1) AND NOT (iData.iOp = 11) THEN				// Setting the motor in operation mode ( iData.iOp = 1 means motor is in operation mode, 0 otherwise)	
+	Dinterface.INITIALIZED := 0;								// Actualize the Interface					
+	CASE initStep OF
+		0:														// initStep = 0 is to reset motor errors and to set the motor position to 0
+			oData.oOp			:= 0;									
+			oData.oPos		:= 0;
+			oData.oVel		:= 0;
+			oData.oAcc		:= 0;
+			oData.oSpecCmd	:= 1;									// Sets 'Special Command' =&gt; If 1: Stops motor and deletes errors and position on motor
+			
+			TONResetError();
+			TONResetError.PT				:= T#5000MS; 		// Giving the motor time to reset the errors
+			TONResetError.IN				:= TRUE; 
+			IF TONResetError.Q THEN					
+				initStep					:= 1;				
+				TONResetError.IN			:= FALSE;			// Reseting Timer
+			END_IF	
+		1: 														// Trying to get the motor to op mode									
+				oData.oOp			:= 1;								// Setting values to start operation mode (oData.oOp = 1 means SET-operation mode)
+				oData.oPos		:= 0;
+				oData.oVel		:= 0;
+				oData.oAcc		:= 0;
+				oData.oSpecCmd	:= 0;								
+				
+			TONResetError();
+			TONResetError.PT				:= T#5000MS; 		// It takes some time to recognize the Op-mode
+			TONResetError.IN				:= TRUE; 
+			IF TONResetError.Q THEN								
+				initStep					:= 0;				// if it didn't work we just try again
+				TONResetError.IN			:= FALSE;			// Reseting Timer
+			END_IF	
+	END_CASE
+	
+ELSIF iData.iOp = 1 THEN								// Telling Initialization is done
+	Dinterface.INITIALIZED		:= 1;
+	
+ELSIF iData.iOp = 11 THEN								// iData.iOp = 11 means motor is busy, shouldn't be in init but if the program is shut down it is
+	oData.oOp			:= 1;								
+	oData.oPos		:= 0;
+	oData.oVel		:= 0;
+	oData.oAcc		:= 500;
+	oData.oSpecCmd	:= 0;	
+END_IF</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>dc0bfd95-8d5f-49dd-865f-b78c675a982c</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="RUN_pos">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">// Running motors by giving position to motor ! (oOp=2 is Position-mode)
+		oData.oOp		:= 2;												
+		oData.oPos		:= Dinterface.POS_SOLL;
+		oData.oVel		:= Dinterface.Speed_soll;
+		oData.oAcc		:= Dinterface.Acc_soll;
+		oData.oSpecCmd	:= 0;
+</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>516b670b-82fe-4964-bc96-1d58c81cfaca</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="RUN_vel">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">// Running motors by giving velocity to motor ! (oOp=1 is velocity-mode)
+		oData.oOp		:= 1;												
+		oData.oPos		:= 0;
+		oData.oVel		:= Dinterface.Speed_soll;
+		oData.oAcc		:= Dinterface.Acc_soll;
+		oData.oSpecCmd	:= 0;
+</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>5e649618-03bb-4542-8913-90ad4563df1e</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="STOP">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">oData.oOp		:= 0;												
+oData.oPos		:= 0;
+oData.oVel		:= 0;
+oData.oAcc		:= 0;
+oData.oSpecCmd	:= 0;
+iData.iOp		:= 0;
+iData.iPos		:= 0;
+iData.iErr		:= 0;
+iData.iFollErr	:= 0;
+iData.iTorq		:= 0;
+
+// Resetting variables
+initStep := 0;
+TonResetError(IN := 0, PT:=T#0S);
+stdSpeed	:= 500;
+stdAcc 		:= 500;
+
+// Dinterface Reset
+Dinterface.Acc_soll 	:= 0;
+Dinterface.Error 		:= 0;
+Dinterface.Initialized 	:= 0;
+Dinterface.iOp			:= 0;
+Dinterface.Mode			:= Modes.STOP;
+Dinterface.Pos_ist		:= 0;
+Dinterface.Pos_soll		:= 0;
+Dinterface.Speed_soll	:= 0;</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>bdb55c05-2c14-47e6-a601-f104d33ec7f1</ObjectId>
+              </data>
+            </addData>
+          </action>
+        </actions>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// Velocity, position, and acceleration control of JVL motors
+
+// Transforming i/o Arrays to clearly readable structs
+oMotor[0] 		:= oData.oOP;
+oMotor[1] 		:= oData.oPos;
+oMotor[2] 		:= oData.oVel;
+oMotor[3] 		:= oData.oAcc;
+oMotor[4] 		:= oData.oSpecCmd;
+
+iData.iOp 		:= iMotor[0];
+iData.iPos		:= iMotor[1];
+iData.iErr		:= iMotor[2];
+iData.iFollErr	:= iMotor[3];
+iData.iTorq		:= iMotor[4];	
+
+// Actualizing Interface
+Dinterface.iOp			:= iData.iOp;
+Dinterface.POS_IST		:= iData.iPos;
+Dinterface.error		:= iData.iErr;
+
+// Managing the Actions
+IF Dinterface.Mode = MODES.INIT THEN			// If Interface tells Driver to do the init it starts the action 'INIT'
+	INIT();
+ELSIF Dinterface.Mode = MODES.STOP THEN
+	STOP();
+ELSIF Dinterface.Mode = MODES.PAUSE THEN
+	Dinterface.Pos_soll := Dinterface.Pos_ist;
+	RUN_pos();
+ELSIF Dinterface.Mode = MODES.RUN_pos THEN
+	RUN_pos();
+ELSIF Dinterface.Mode = MODES.RUN_vel THEN
+	RUN_vel();
+END_IF
+
+// Publishing Data
+Public_data.iData := iData;
+Public_data.oData := oData;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK Driver_JVL
+VAR_INPUT
+	iMotor						: ARRAY[0..4] OF DINT;  	//Inputs from the drive of the Switch
+END_VAR
+
+VAR_OUTPUT
+	oMotor						: ARRAY [0..4] OF DINT; 	// Outputs to the drive of the switch
+	Public_data					: JVL_Data;				// just publishing all motor data
+END_VAR
+
+VAR
+	// Variables for the Motor-Communication 
+	oData 					: oMotordata;
+	iData 					: iMotordata;
+	
+	// Variables for the 'INIT' - 'Action'
+	TONResetError				: TON;				// TIMER
+	initStep					: SINT	:= 0;
+	
+	// Variable for running the switch
+	stdSpeed						: INT := 500;		// standart Speed to run the switch
+	stdAcc							: INT := 500;		// " Acceleration "
+END_VAR
+
+VAR_IN_OUT
+	Dinterface					: Driver_Interface;		// Communication with higher Logic (ConveyingElement)
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>4aab8bbd-3ed6-4a8a-8306-77b0faed254a</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="Driver_JVL" ObjectId="4aab8bbd-3ed6-4a8a-8306-77b0faed254a">
+          <Object Name="INIT" ObjectId="dc0bfd95-8d5f-49dd-865f-b78c675a982c" />
+          <Object Name="RUN_pos" ObjectId="516b670b-82fe-4964-bc96-1d58c81cfaca" />
+          <Object Name="RUN_vel" ObjectId="5e649618-03bb-4542-8913-90ad4563df1e" />
+          <Object Name="STOP" ObjectId="bdb55c05-2c14-47e6-a601-f104d33ec7f1" />
+        </Object>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

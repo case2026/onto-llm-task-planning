@@ -1,0 +1,302 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="Beckhoff Automation GmbH" productName="TwinCAT PLC Control" productVersion="3.5.13.21" creationDateTime="2026-03-15T10:20:30.768409" />
+  <contentHeader name="HBFG_PLC" modificationDateTime="2026-03-15T10:20:30.768409">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes>
+      <dataType name="CS_Interface">
+        <baseType>
+          <struct>
+            <variable name="Mode">
+              <type>
+                <derived name="MODES" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> ORDERS from MissionManagement to all</xhtml>
+              </documentation>
+            </variable>
+            <variable name="bottleRemoved">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> gets true if robot got the bottle from the PickUp point at the Conveyor C_35</xhtml>
+              </documentation>
+            </variable>
+            <variable name="CG1_Init">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> INFO from ConveyingGroup_Conveyors</xhtml>
+              </documentation>
+            </variable>
+            <variable name="CG2_Init">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="CG3_Init">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="CG4_Init">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="CG5_Init">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="CG6_Init">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="CG7_Init">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="CG8_Init">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="CG9_Init">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="CG10_Init">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="CG_BoFrRo">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> BoFrRo = BottleFromRobot, gets true if there is a new bottle on the conveyor from the robot</xhtml>
+              </documentation>
+            </variable>
+            <variable name="BoAtPickUp">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> True if a bottle is ready to be transported from TransportSystem to StorageSystem by the robot</xhtml>
+              </documentation>
+            </variable>
+            <variable name="Group1_ready">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="G10_request">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> 0 normally,  umber of bottle that should be transfered to other group otherwise</xhtml>
+              </documentation>
+            </variable>
+            <variable name="BoTarget">
+              <type>
+                <array>
+                  <dimension lower="1" upper="126" />
+                  <baseType>
+                    <derived name="Targets" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Target for bottle Nr 7 is stored at BoTarget[7] as an enum of Type 'Targets'ets'</xhtml>
+              </documentation>
+            </variable>
+            <variable name="BoPosition">
+              <type>
+                <array>
+                  <dimension lower="1" upper="126" />
+                  <baseType>
+                    <derived name="Positions" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Location of bottle </xhtml>
+              </documentation>
+            </variable>
+            <variable name="BoRoute">
+              <type>
+                <array>
+                  <dimension lower="1" upper="126" />
+                  <baseType>
+                    <derived name="Routes" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> for example FS1 -&gt; FS2 -&gt; Robot</xhtml>
+              </documentation>
+            </variable>
+            <variable name="BoNextSwitch">
+              <type>
+                <array>
+                  <dimension lower="1" upper="126" />
+                  <baseType>
+                    <derived name="Positions" />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">This is used to let know the conveyors in which direction to run so it moves towards one switch or away from one switch -&gt; only relevant for physically shared conveyors aka a conveyor between 2 switches (this is irrelevant for c32 and c35 since they do not connect 2 switches)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="NeedFS1">
+              <type>
+                <array>
+                  <dimension lower="1" upper="126" />
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE = bottle still needs to visit FS1 (visited when BoPosition = C_12)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="NeedFS2">
+              <type>
+                <array>
+                  <dimension lower="1" upper="126" />
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE = bottle still needs to visit FS2 (visited when BoPosition = C_16)</xhtml>
+              </documentation>
+            </variable>
+            <variable name="ClearCG2">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Variables for Clear Mode</xhtml>
+              </documentation>
+            </variable>
+            <variable name="ClearCG6">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE if bottle is at the end of CG6, is needed bc Lightbarriers are in a different group</xhtml>
+              </documentation>
+            </variable>
+            <variable name="ClearCG7">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="ClearCG8">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="ClearCG10">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+          </struct>
+        </baseType>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">TYPE CS_Interface :
+STRUCT
+	// ORDERS from MissionManagement to all
+	Mode					: MODES;
+	bottleRemoved			: BOOL;				// gets true if robot got the bottle from the PickUp point at the Conveyor C_35
+	
+	// INFO from ConveyingGroup_Conveyors
+	CG1_Init				: BOOL;
+	CG2_Init				: BOOL;
+	CG3_Init				: BOOL;
+	CG4_Init				: BOOL;
+	CG5_Init				: BOOL;
+	CG6_Init				: BOOL;
+	CG7_Init				: BOOL;
+	CG8_Init				: BOOL;
+	CG9_Init				: BOOL;
+	CG10_Init				: BOOL;	
+	
+	CG_BoFrRo				: INT;				// BoFrRo = BottleFromRobot, gets true if there is a new bottle on the conveyor from the robot
+	BoAtPickUp				: BOOL;				// True if a bottle is ready to be transported from TransportSystem to StorageSystem by the robot
+
+	Group1_ready			: BOOL;
+	G10_request				: INT;				// 0 normally,  umber of bottle that should be transfered to other group otherwise
+	
+	// Bottle Data
+	BoTarget				: ARRAY[1..126] OF Targets;			// Target for bottle Nr 7 is stored at BoTarget[7] as an enum of Type 'Targets'ets'
+	BoPosition				: ARRAY[1..126] OF Positions;		// Location of bottle 
+	BoRoute					: ARRAY[1..126] OF Routes;			// for example FS1 -&gt; FS2 -&gt; Robot
+	BoNextSwitch			: ARRAY[1..126] OF Positions;		//This is used to let know the conveyors in which direction to run so it moves towards one switch or away from one switch -&gt; only relevant for physically shared conveyors aka a conveyor between 2 switches (this is irrelevant for c32 and c35 since they do not connect 2 switches)
+	
+	//Flags for need to visit FS1 or FS2 (or both) (this is used in custom mission management)
+	NeedFS1 : ARRAY[1..126] OF BOOL;    // TRUE = bottle still needs to visit FS1 (visited when BoPosition = C_12)
+	NeedFS2 : ARRAY[1..126] OF BOOL;    // TRUE = bottle still needs to visit FS2 (visited when BoPosition = C_16)
+	 
+																
+	// Variables for Clear Mode
+	ClearCG2				: BOOL;	
+	ClearCG6				: BOOL;		// TRUE if bottle is at the end of CG6, is needed bc Lightbarriers are in a different group
+	ClearCG7				: BOOL;
+	ClearCG8				: BOOL;
+	ClearCG10				: BOOL;														
+END_STRUCT
+END_TYPE</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>2a32d1a4-9964-48b8-85a9-f6a6f0220e69</ObjectId>
+          </data>
+        </addData>
+      </dataType>
+    </dataTypes>
+    <pous />
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="CS_Interface" ObjectId="2a32d1a4-9964-48b8-85a9-f6a6f0220e69" />
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

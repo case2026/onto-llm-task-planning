@@ -1,0 +1,205 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="Beckhoff Automation GmbH" productName="TwinCAT PLC Control" productVersion="3.5.13.21" creationDateTime="2026-03-15T10:17:42.4586698" />
+  <contentHeader name="HBFG_PLC" modificationDateTime="2026-03-15T10:17:42.4586698">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="CE_Conveyor" pouType="functionBlock">
+        <interface>
+          <inOutVars>
+            <variable name="Dinterface">
+              <type>
+                <derived name="Driver_Interface" />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Communication: THIS &lt;-&gt; DRIVER</xhtml>
+              </documentation>
+            </variable>
+            <variable name="CGinterface">
+              <type>
+                <derived name="CG_Interface" />
+              </type>
+            </variable>
+          </inOutVars>
+          <inputVars>
+            <variable name="iLB_l">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> Lightbarriers left and right</xhtml>
+              </documentation>
+            </variable>
+            <variable name="iLB_r">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+          </inputVars>
+        </interface>
+        <actions>
+          <action name="INIT">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">//StandartSettings for InitMode
+Dinterface.MODE := MODES.INIT;
+
+IF Dinterface.INITIALIZED = 0 THEN
+	Dinterface.MODE := MODES.INIT;
+	CGinterface.C_init := 0;
+ELSE
+	CGinterface.C_init := 1;
+END_IF</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>7f25fc2b-c438-41ee-8983-6858f8d5ff49</ObjectId>
+              </data>
+            </addData>
+          </action>
+          <action name="RUN">
+            <body>
+              <ST>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Dinterface.MODE := MODES.RUN_vel;
+
+IF CGinterface.C_move = 1 THEN
+	Dinterface.Acc_soll := 4000;
+	Dinterface.Speed_soll	:= -2000;
+ELSIF CGinterface.C_move = -1 THEN
+	Dinterface.Acc_soll := 4000;
+	Dinterface.Speed_soll	:= 2000;	
+ELSIF CGinterface.C_move = 0 THEN
+	Dinterface.Acc_soll := 4000;
+	Dinterface.Speed_soll	:= 0;	
+END_IF</xhtml>
+              </ST>
+            </body>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>68780e2f-1e9b-4380-a1b3-e0ef47384ca2</ObjectId>
+              </data>
+            </addData>
+          </action>
+        </actions>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">// Controls a conveyor movement based on the target of a bottle
+
+// Actualizing Data
+CGinterface.C_LBL := iLB_l;
+CGinterface.C_LBR := iLB_r;
+CGinterface.C_init := Dinterface.INITIALIZED;
+
+// Handling the Actions and the Mode for the Drivers
+IF CGinterface.MODES = MODES.INIT THEN
+	INIT();
+ELSIF CGinterface.MODES = MODES.STOP THEN
+	STOP();
+ELSIF CGinterface.MODES = MODES.MANUAL THEN
+	RUN();										// Auto-Mode and Manual-Mode has no difference for CE ! both has only 3 options: stand, run+, run-
+ELSIF CGinterface.MODES = MODES.PAUSE THEN		// running motor at 0 speed and reset speed variables -&gt; init signal won't get lost 
+	CGinterface.C_move := 0;
+	Dinterface.SPEED_SOLL := 0;
+	Dinterface.MODE := MODES.RUN_vel;
+ELSE
+	RUN();
+END_IF</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+            <Method name="STOP" ObjectId="639ab706-d82f-4682-a0b8-20d1c4e1decf">
+              <interface>
+                <returnType>
+                  <BOOL />
+                </returnType>
+              </interface>
+              <body>
+                <ST>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">// Dinterface Reset
+Dinterface.Acc_soll 	:= 0;
+Dinterface.Error 		:= 0;
+Dinterface.Initialized 	:= 0;
+Dinterface.iOp			:= 0;
+Dinterface.Mode			:= Modes.STOP;
+Dinterface.Pos_ist		:= 0;
+Dinterface.Pos_soll		:= 0;
+Dinterface.Speed_soll	:= 0;
+
+// CGinterface Reset
+CGinterface.C_init 		:= 0;
+CGinterface.C_move 		:= 0;
+CGinterface.PosCorrect 	:= 0;
+CGinterface.S_Dir 		:= 0;
+CGinterface.S_Init		:= 0;
+CGinterface.S_LB 		:= 0;
+CGinterface.S_Ready 	:= 0;
+
+Stop := 1;</xhtml>
+                </ST>
+              </body>
+              <InterfaceAsPlainText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">METHOD STOP : BOOL
+VAR_INPUT
+END_VAR
+</xhtml>
+              </InterfaceAsPlainText>
+              <addData />
+            </Method>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK CE_Conveyor 	// Gets Mission (init? run? stop? sort? scan?) from MissionManagement and activates, controls, stops, initialize etc. actors !
+
+VAR_IN_OUT
+	Dinterface				: Driver_Interface;			// Communication: THIS &lt;-&gt; DRIVER
+	CGinterface				: CG_Interface;
+END_VAR
+
+VAR_INPUT
+	iLB_l			: BOOL;					// Lightbarriers left and right
+	iLB_r			: BOOL;	
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>3d148718-4022-46f1-b8cd-12fab66805da</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="CE_Conveyor" ObjectId="3d148718-4022-46f1-b8cd-12fab66805da">
+          <Object Name="INIT" ObjectId="7f25fc2b-c438-41ee-8983-6858f8d5ff49" />
+          <Object Name="RUN" ObjectId="68780e2f-1e9b-4380-a1b3-e0ef47384ca2" />
+          <Object Name="STOP" ObjectId="639ab706-d82f-4682-a0b8-20d1c4e1decf" />
+        </Object>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

@@ -1,0 +1,87 @@
+{
+    "AutonomousRobotList": [
+    {
+      "AutonomousRobotName": "UR5e",
+      "Comment": "Universal Robots UR5e 6-DOF robot arm.",
+      "consistsOf_Actuator": [
+        "UR5eDefaultGripper",
+        "UR5eInwardGripper",
+        "UR5eMagnetGripper",
+        "UR5eParallelGripper",
+        "UR5eSuctionGripper"
+      ],
+      "provides_Capability": {
+        "grasp_object_with_UR5eDefaultGripper": {
+          "ConstrainedBy_CapabilityConstraint": "GraspConstraint_UR5eDefaultGripper",
+          "references_Property": {
+            "UR5eDefaultGripper_GraspInterface": {
+              "Definition": "GraspInterface property consists of shape, contact type, grasp length, and grasp height.",
+              "StrokeMin": "52", 
+              "StrokeMax": "75", 
+              "GraspShape": "square",
+              "GraspHeight": "70", 
+              "GraspSurface": "none",
+              "GraspMaterial": "none"
+            }
+          }
+        },
+        "grasp_object_with_UR5eInwardGripper": {
+          "ConstrainedBy_CapabilityConstraint": "GraspConstraint_UR5eInwardGripper",
+          "references_Property": {
+            "UR5eInwardGripper_GraspInterface": {
+              "Definition": "GraspInterface property consists of shape, contact type, grasp length, and grasp height.",
+              "StrokeMin": "1",
+              "StrokeMax": "40",
+              "GraspShape": "circle",
+              "GraspHeight": "20",
+              "GraspSurface": "none",
+              "GraspMaterial": "none"
+            }
+          }
+        },
+        "grasp_object_with_UR5eMagnetGripper": {
+          "ConstrainedBy_CapabilityConstraint": "GraspConstraint_UR5eMagnetGripper",
+          "references_Property": {
+            "UR5eMagnetGripper_GraspInterface": {
+              "Definition": "GraspInterface property consists of shape, contact type, grasp length, and grasp height.",
+              "StrokeMin": "1",
+              "StrokeMax": "80",
+              "GraspMaterial": "magnet",
+              "GraspHeight": "10",
+              "GraspSurface": "none",
+              "GraspShape": "none"
+            }
+          }
+        },
+        "grasp_object_with_UR5eParallelGripper": {
+          "ConstrainedBy_CapabilityConstraint": "GraspConstraint_UR5eParallelGripper",
+          "references_Property": {
+            "UR5eParallelGripper_GraspInterface": {
+              "Definition": "GraspInterface property consists of shape, contact type, grasp length, and grasp height.",
+              "StrokeMin": "33", 
+              "StrokeMax": "55", 
+              "GraspShape": "square",
+              "GraspHeight": "45", 
+              "GraspSurface": "none",
+              "GraspMaterial": "none"
+            }
+          }
+        },
+        "grasp_object_with_UR5eSuctionGripper": {
+          "ConstrainedBy_CapabilityConstraint": "GraspConstraint_UR5eSuctionGripper",
+          "references_Property": {
+            "UR5eSuctionGripper_GraspInterface": {
+              "Definition": "GraspInterface property consists of shape, contact type, grasp length, and grasp height.",
+              "StrokeMin": "1",
+              "StrokeMax": "80",
+              "GraspSurface": "smooth",
+              "GraspHeight": "20",
+              "GraspMaterial": "none",
+              "GraspShape": "none"
+            }
+          }
+        }
+      }
+    } 
+  ]
+}
