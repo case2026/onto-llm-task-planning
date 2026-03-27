@@ -145,8 +145,3 @@ python PlanGeneration/generate_Plan.py
 ### 4) Execute Plan
 Please refer to the readme in the folder RobotControl
 
-
-## Contact
-
-Jingyun Zhao (jingyun.zhao@tum.de)
-
